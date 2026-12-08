@@ -1081,7 +1081,7 @@ body.envelope-locked {
 .dot-oxblood { background: #4A0A10; }
 .dot-crimson { background: #8B141D; }
 .dot-gold { background: #C29B47; }
-.dot-ivory { background: #F8F4EC; }
+.dot-ivory { background: #F8F4EC; border-color: rgba(182, 143, 64, 0.45); }
 .dot-black { background: #1D1819; }
 
 .bank-list {
@@ -1420,21 +1420,52 @@ body.envelope-locked {
         display: none;
     }
 
+    .invite-card {
+        padding: 2.15rem 1.15rem 1.45rem;
+    }
+
     .invite-card::before {
         inset: 8px;
     }
 
+    .corner-mark {
+        width: 22px;
+        height: 22px;
+    }
+
+    .corner-mark.tl { top: 13px; left: 13px; }
+    .corner-mark.tr { top: 13px; right: 13px; }
+    .corner-mark.bl { bottom: 13px; left: 13px; }
+    .corner-mark.br { bottom: 13px; right: 13px; }
+
+    .invite-prelude {
+        font-size: 1.08rem;
+    }
+
     .date-strip {
-        gap: 0.55rem;
-        padding: 0.6rem 0.75rem;
+        gap: 0.45rem;
+        padding: 0.55rem 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.11em;
     }
 
     .hero-cta-row {
         flex-direction: column;
+        gap: 0.65rem;
+        margin-top: 1.35rem;
     }
 
     .hero-cta-row a {
         width: 100%;
+    }
+
+    .hero-cannons {
+        padding: 0 1.2rem;
+        margin-top: 1.25rem;
+    }
+
+    .cannon-art {
+        width: clamp(72px, 19vw, 96px);
     }
 
     .venue-links {
@@ -1452,9 +1483,19 @@ body.envelope-locked {
         padding: 1rem 0;
     }
 
-    .field-row,
-    .seg-grid {
+    .field-row {
         grid-template-columns: 1fr;
+    }
+
+    .seg-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+    }
+
+    .seg-btn span {
+        font-size: 0.72rem;
+        padding: 0.65rem 0.45rem;
+        line-height: 1.25;
     }
 
     .music-control {
