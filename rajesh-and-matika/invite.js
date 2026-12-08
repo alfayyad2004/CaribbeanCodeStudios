@@ -631,7 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (phone) lines.push(`*Contact:* ${phone}`);
-        if (wishes) lines.push(`*Note / Song Request:* ${wishes}`);
+        if (wishes) lines.push(`*Message:* ${wishes}`);
 
         return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
