@@ -615,7 +615,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const side = (data.get('rsvp-side') || '').toString().trim();
         const attendance = (data.get('attendance') || '').toString().trim();
         const guestCount = (data.get('guest-count') || '1').toString().trim();
-        const dietary = (data.get('dietary') || '').toString().trim();
         const phone = (data.get('phone') || '').toString().trim();
         const wishes = (data.get('message') || '').toString().trim();
 
@@ -629,7 +628,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (attendance !== 'Regretfully Declines') {
             lines.push(`*Guests Attending:* ${guestCount}`);
-            if (dietary) lines.push(`*Dietary / Allergies:* ${dietary}`);
         }
 
         if (phone) lines.push(`*Contact:* ${phone}`);
