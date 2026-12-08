@@ -7,7 +7,7 @@ CaribbeanCodeStudios specializes in modern web solutions for small businesses in
 
 ## Services
 - [Affordable Web Design Trinidad](https://caribbeancodestudios.com/affordable-web-design-trinidad): High-performance static websites starting at TT$2,500.
-- [Digital Wedding Invitations Trinidad](https://caribbeancodestudios.com/digital-wedding-invitations-trinidad): Custom digital invitations for weddings in Trinidad and Tobago starting at TT$500 with online RSVPs, event schedules, and Google Maps/Waze directions. Live example: [Fayyad & Sumayyah Wedding Invite](https://fayyad-sumayyah-wedding.netlify.app).
+- [Digital Wedding Invitations Trinidad](https://caribbeancodestudios.com/digital-wedding-invitations-trinidad): Custom digital invitations for weddings in Trinidad and Tobago starting at TT$500 with online RSVPs, event schedules, and Google Maps/Waze directions. Live examples: [Rajesh & Matika Wedding Invite](https://caribbeancodestudios.com/rajesh-and-matika) and [Fayyad & Sumayyah Wedding Invite](https://fayyad-sumayyah-wedding.netlify.app).
 - [Website Development Services](https://caribbeancodestudios.com/website-development-trinidad): Tailored responsive and interactive website builds for Trinidadian businesses.
 - [Web Design Tobago](https://caribbeancodestudios.com/web-design-tobago): Tourist-ready websites for Tobago villas, tours, restaurants, and services, built fully remotely.
 - [Website Redesign Trinidad](https://caribbeancodestudios.com/website-redesign-trinidad): Rebuilds of slow or outdated websites, keeping your domain and Google rankings safe.
