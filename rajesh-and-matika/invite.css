@@ -1,25 +1,23 @@
 /* =====================================================================
-   Rajesh Maharajh & Matika Joseph — Bespoke Wedding Invitation
-   Editorial Layout • Crisp Ivory Paper, Crimson, 24k Gold & Clean UI
+   Raj & Sam (Rajesh & Matika) — Arsenal Red, Pure White & Gold Suite
    ===================================================================== */
 
 :root {
-    --oxblood-dark: #220407;
-    --oxblood: #4A0A10;
-    --crimson: #8B141D;
-    --crimson-hover: #6E0E15;
-    --gold-pale: #F1E3BE;
-    --gold-light: #D9B972;
-    --gold: #B68F40;
-    --gold-deep: #7A5B1F;
-    --ivory: #F8F4EC;
-    --paper: #FFFDF9;
-    --sand: #EFE8DC;
-    --ink: #23191A;
-    --ink-soft: #5C4E50;
-    --ink-muted: #847476;
-    --line: rgba(182, 143, 64, 0.32);
-    --line-soft: rgba(182, 143, 64, 0.18);
+    --red-dark: #4A0004;
+    --red-deep: #960006;
+    --red: #DB0007;
+    --red-bright: #EF0107;
+    --gold-pale: #F7E9C4;
+    --gold-light: #DFBE6F;
+    --gold: #C29A43;
+    --gold-deep: #8A681D;
+    --white: #FFFFFF;
+    --offwhite: #F7F7F8;
+    --ink: #1F191A;
+    --ink-soft: #564D4E;
+    --ink-muted: #7C7274;
+    --line: rgba(194, 154, 67, 0.36);
+    --line-soft: rgba(194, 154, 67, 0.2);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -41,7 +39,7 @@ html {
 
 body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--ivory);
+    background-color: var(--white);
     color: var(--ink);
     line-height: 1.65;
     overflow-x: clip;
@@ -96,7 +94,7 @@ body.envelope-locked {
 }
 
 /* =====================================================================
-   1. SEAMLESS IVORY VIRTUAL ENVELOPE OVERLAY
+   1. BRIGHT ARSENAL RED ENVELOPE WITH GOLD WAX SEAL & 1 CANNON ABOVE
    ===================================================================== */
 .envelope-overlay {
     position: fixed;
@@ -110,8 +108,8 @@ body.envelope-locked {
     justify-content: center;
     padding: 1.5rem 1.25rem;
     background:
-        radial-gradient(ellipse at 50% 28%, rgba(155, 22, 33, 0.45) 0%, transparent 56%),
-        radial-gradient(circle at 50% 55%, #4A0A10 0%, #280508 58%, #140204 100%);
+        radial-gradient(ellipse at 50% 28%, rgba(219, 0, 7, 0.3) 0%, transparent 56%),
+        radial-gradient(circle at 50% 55%, #300205 0%, #190103 62%, #0D0001 100%);
     transition: opacity 1.1s var(--ease), visibility 1.1s var(--ease);
     overflow: hidden;
 }
@@ -120,7 +118,7 @@ body.envelope-locked {
     content: "";
     position: absolute;
     inset: 14px;
-    border: 1px solid rgba(217, 185, 114, 0.2);
+    border: 1px solid rgba(223, 190, 111, 0.24);
     pointer-events: none;
 }
 
@@ -157,17 +155,18 @@ body.envelope-locked {
 
 .envelope-couple {
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(2.3rem, 8.5vw, 4rem);
-    color: var(--paper);
+    font-size: clamp(2.5rem, 9vw, 4.25rem);
+    color: var(--white);
     line-height: 1.08;
     font-weight: 400;
 }
 
 .envelope-date-line {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 0.95rem;
-    letter-spacing: 0.3em;
-    color: rgba(241, 227, 190, 0.82);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--gold-pale);
     margin-top: 0.4rem;
 }
 
@@ -185,11 +184,11 @@ body.envelope-locked {
     position: relative;
     width: 100%;
     height: 100%;
-    background: linear-gradient(155deg, #F6EFE4 0%, #E7DCCA 100%);
+    background: linear-gradient(155deg, #DB0007 0%, #9E0005 100%);
     border-radius: 4px;
     box-shadow:
-        0 38px 85px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 1px rgba(182, 143, 64, 0.55);
+        0 38px 85px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 1px rgba(247, 233, 196, 0.48);
     transition: transform 0.5s var(--ease);
 }
 
@@ -200,8 +199,8 @@ body.envelope-locked {
 .envelope-liner {
     position: absolute;
     inset: 4px;
-    background: linear-gradient(180deg, #5C0E15 0%, #39070C 100%);
-    border: 1px solid rgba(217, 185, 114, 0.35);
+    background: var(--white);
+    border: 1px solid rgba(194, 154, 67, 0.45);
     z-index: 1;
     pointer-events: none;
 }
@@ -212,8 +211,8 @@ body.envelope-locked {
     right: 7%;
     bottom: 8%;
     height: 82%;
-    background: var(--paper);
-    border: 1px solid rgba(182, 143, 64, 0.65);
+    background: var(--white);
+    border: 1px solid rgba(194, 154, 67, 0.7);
     padding: 1rem;
     text-align: center;
     display: flex;
@@ -237,19 +236,21 @@ body.envelope-locked {
 
 .envelope-card-names {
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(1.6rem, 5vw, 2rem);
-    color: var(--crimson);
+    font-size: clamp(1.8rem, 5.5vw, 2.2rem);
+    color: var(--red);
     line-height: 1.1;
 }
 
 .envelope-card-date {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 0.92rem;
+    font-size: 1rem;
+    font-weight: 700;
     letter-spacing: 0.16em;
-    color: var(--ink-soft);
+    color: var(--ink);
     margin-top: 0.25rem;
 }
 
+/* Red Envelope Pocket & Folds */
 .envelope-pocket {
     position: absolute;
     inset: 0;
@@ -257,7 +258,7 @@ body.envelope-locked {
     overflow: hidden;
     pointer-events: none;
     border-radius: 4px;
-    background: #EDE3D3;
+    background: #A80005;
 }
 
 .envelope-pocket::before {
@@ -265,10 +266,10 @@ body.envelope-locked {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(to top right, #EFE6D6 49.6%, transparent 50.2%) left bottom / 50.2% 100% no-repeat,
-        linear-gradient(to top left, #EAE0CE 49.6%, transparent 50.2%) right bottom / 50.2% 100% no-repeat,
-        linear-gradient(to bottom right, #F4ECE0 49.6%, transparent 50.2%) left top / 50.2% 100% no-repeat,
-        linear-gradient(to bottom left, #EFE6D6 49.6%, transparent 50.2%) right top / 50.2% 100% no-repeat;
+        linear-gradient(to top right, #B80006 49.6%, transparent 50.2%) left bottom / 50.2% 100% no-repeat,
+        linear-gradient(to top left, #AA0005 49.6%, transparent 50.2%) right bottom / 50.2% 100% no-repeat,
+        linear-gradient(to bottom right, #C60007 49.6%, transparent 50.2%) left top / 50.2% 100% no-repeat,
+        linear-gradient(to bottom left, #B80006 49.6%, transparent 50.2%) right top / 50.2% 100% no-repeat;
 }
 
 .envelope-pocket::after {
@@ -278,9 +279,9 @@ body.envelope-locked {
     right: 0;
     bottom: 0;
     height: 57%;
-    background: linear-gradient(180deg, #FBF6EE 0%, #EFE5D5 100%);
+    background: linear-gradient(180deg, #E20007 0%, #B30006 100%);
     clip-path: polygon(0 100%, 50% 0, 100% 100%);
-    filter: drop-shadow(0 -2px 6px rgba(34, 4, 7, 0.1));
+    filter: drop-shadow(0 -3px 8px rgba(30, 0, 2, 0.3));
 }
 
 .envelope-seams {
@@ -302,14 +303,14 @@ body.envelope-locked {
     transform-origin: top center;
     transform: rotateX(0deg);
     transition: transform 0.85s var(--ease), z-index 0s linear 0.38s;
-    filter: drop-shadow(0 10px 16px rgba(34, 4, 7, 0.22));
+    filter: drop-shadow(0 10px 18px rgba(25, 0, 2, 0.38));
     pointer-events: none;
 }
 
 .envelope-flap-shape {
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, #FDFBF7 0%, #F3E9D9 100%);
+    background: linear-gradient(180deg, #EF0107 0%, #C40006 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
@@ -323,18 +324,35 @@ body.envelope-locked {
     pointer-events: none;
 }
 
+/* 1 Gold Cannon Centered Above the Gold Wax Seal */
+.envelope-top-cannon {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(58px, 16vw, 76px);
+    height: auto;
+    z-index: 6;
+    filter: drop-shadow(0 3px 6px rgba(30, 0, 2, 0.45));
+    pointer-events: none;
+}
+
+/* Metallic Gold Wax Seal */
 .wax-seal {
     position: absolute;
-    top: 57%;
+    top: 59%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: clamp(66px, 16vw, 76px);
-    height: clamp(66px, 16vw, 76px);
+    width: clamp(64px, 16vw, 74px);
+    height: clamp(64px, 16vw, 74px);
     border-radius: 50%;
     z-index: 6;
-    background: radial-gradient(circle at 32% 26%, #C62834 0%, #8C131C 50%, #52080E 100%);
-    border: 2px solid var(--gold-light);
-    box-shadow: 0 12px 28px rgba(20, 2, 4, 0.65), inset 0 2px 6px rgba(241, 227, 190, 0.38);
+    background: radial-gradient(circle at 32% 26%, #FBF0C4 0%, #DFBE6F 38%, #B28833 78%, #7E5B1A 100%);
+    border: 2px solid #FFF8DE;
+    box-shadow:
+        0 12px 28px rgba(20, 0, 2, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(92, 64, 13, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -347,7 +365,7 @@ body.envelope-locked {
     position: absolute;
     inset: 5px;
     border-radius: 50%;
-    border: 1px solid rgba(241, 227, 190, 0.6);
+    border: 1px solid rgba(92, 64, 13, 0.45);
 }
 
 .wax-seal-monogram {
@@ -355,12 +373,13 @@ body.envelope-locked {
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 0.08em;
-    color: var(--gold-pale);
+    color: #4A0004;
+    text-shadow: 0 1px 0 rgba(255, 248, 222, 0.65);
 }
 
 @keyframes sealBreathe {
-    0%, 100% { box-shadow: 0 12px 28px rgba(20, 2, 4, 0.65), 0 0 0 0 rgba(217, 185, 114, 0.4); }
-    50% { box-shadow: 0 12px 28px rgba(20, 2, 4, 0.65), 0 0 0 14px rgba(217, 185, 114, 0); }
+    0%, 100% { box-shadow: 0 12px 28px rgba(20, 0, 2, 0.65), 0 0 0 0 rgba(247, 233, 196, 0.45); }
+    50% { box-shadow: 0 12px 28px rgba(20, 0, 2, 0.65), 0 0 0 14px rgba(247, 233, 196, 0); }
 }
 
 .envelope-stage.is-opening .wax-seal {
@@ -386,9 +405,9 @@ body.envelope-locked {
 }
 
 .open-invitation-btn {
-    background: linear-gradient(135deg, rgba(217, 185, 114, 0.16) 0%, rgba(139, 20, 29, 0.28) 100%);
+    background: linear-gradient(135deg, rgba(223, 190, 111, 0.18) 0%, rgba(219, 0, 7, 0.35) 100%);
     color: var(--gold-pale);
-    border: 1px solid rgba(217, 185, 114, 0.72);
+    border: 1px solid rgba(223, 190, 111, 0.75);
     padding: 0.9rem 2.35rem;
     font-family: inherit;
     font-size: 0.76rem;
@@ -403,7 +422,7 @@ body.envelope-locked {
 .open-invitation-btn:hover {
     background: var(--gold-light);
     border-color: var(--gold-light);
-    color: var(--oxblood-dark);
+    color: var(--red-dark);
 }
 
 .envelope-sound-note {
@@ -411,7 +430,7 @@ body.envelope-locked {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
     font-size: 0.96rem;
-    color: rgba(241, 227, 190, 0.72);
+    color: rgba(247, 233, 196, 0.78);
 }
 
 /* =====================================================================
@@ -426,11 +445,11 @@ body.envelope-locked {
     align-items: center;
     gap: 0.65rem;
     padding: 0.55rem 1rem 0.55rem 0.6rem;
-    background: rgba(34, 4, 7, 0.92);
-    border: 1px solid rgba(217, 185, 114, 0.48);
+    background: rgba(74, 0, 4, 0.94);
+    border: 1px solid rgba(223, 190, 111, 0.55);
     border-radius: 999px;
-    color: var(--paper);
-    box-shadow: 0 12px 30px rgba(20, 2, 4, 0.32);
+    color: var(--white);
+    box-shadow: 0 12px 30px rgba(20, 0, 2, 0.34);
     backdrop-filter: blur(12px);
     cursor: pointer;
     font-family: inherit;
@@ -450,7 +469,7 @@ body.envelope-locked {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border: 1px solid rgba(217, 185, 114, 0.6);
+    border: 1px solid rgba(223, 190, 111, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -487,7 +506,7 @@ body.envelope-locked {
 .music-state {
     display: block;
     font-size: 0.66rem;
-    color: rgba(253, 251, 247, 0.72);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .sound-wave {
@@ -513,13 +532,13 @@ body.envelope-locked {
 }
 
 /* =====================================================================
-   3. CLEAN TOP NAV
+   3. CRISP WHITE TOP NAV
    ===================================================================== */
 .site-nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(248, 244, 236, 0.92);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line-soft);
     padding: 0.85rem 0;
@@ -529,9 +548,9 @@ body.envelope-locked {
     position: absolute;
     left: 0;
     bottom: -1px;
-    height: 2px;
+    height: 2.5px;
     width: 0%;
-    background: linear-gradient(90deg, var(--gold), var(--crimson));
+    background: linear-gradient(90deg, var(--gold), var(--red));
 }
 
 .nav-inner {
@@ -543,10 +562,10 @@ body.envelope-locked {
 
 .nav-brand {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: var(--crimson);
+    color: var(--red);
     text-decoration: none;
     white-space: nowrap;
 }
@@ -560,7 +579,7 @@ body.envelope-locked {
 
 .nav-links a {
     font-size: 0.76rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -570,24 +589,24 @@ body.envelope-locked {
 }
 
 .nav-links a:hover {
-    color: var(--crimson);
+    color: var(--red);
 }
 
 .nav-rsvp {
-    color: var(--crimson) !important;
-    font-weight: 600 !important;
+    color: var(--red) !important;
+    font-weight: 700 !important;
 }
 
 /* =====================================================================
-   4. HERO PRINTED INVITATION CARD ON OXBLOOD VELVET BACKDROP
+   4. HERO PRINTED INVITATION CARD (Pure White + Bright Arsenal Red)
    ===================================================================== */
 .hero-section {
     position: relative;
     padding: clamp(1.5rem, 3.5vw, 2.75rem) 0 clamp(2rem, 4.5vw, 3.25rem);
     background:
-        radial-gradient(ellipse at 50% 25%, rgba(155, 22, 33, 0.42) 0%, transparent 62%),
-        linear-gradient(180deg, #3A070C 0%, #240407 100%);
-    border-bottom: 1px solid rgba(217, 185, 114, 0.4);
+        radial-gradient(ellipse at 50% 25%, rgba(239, 1, 7, 0.35) 0%, transparent 62%),
+        linear-gradient(180deg, #9C0006 0%, #520004 100%);
+    border-bottom: 1px solid rgba(223, 190, 111, 0.48);
     overflow: hidden;
 }
 
@@ -598,7 +617,7 @@ body.envelope-locked {
     background-image: url('crewsinn-venue.jpg');
     background-size: cover;
     background-position: center 60%;
-    opacity: 0.16;
+    opacity: 0.14;
     filter: saturate(0.75) contrast(1.1);
     pointer-events: none;
     animation: heroBackdropDrift 28s ease-in-out infinite alternate;
@@ -614,21 +633,20 @@ body.envelope-locked {
     z-index: 2;
     max-width: 740px;
     margin: 0 auto;
-    background: var(--paper);
+    background: var(--white);
     padding: clamp(2rem, 4vw, 3.1rem) clamp(1.35rem, 5vw, 3.25rem) clamp(1.35rem, 3vw, 2rem);
     text-align: center;
-    border: 1px solid rgba(217, 185, 114, 0.65);
+    border: 1px solid rgba(223, 190, 111, 0.72);
     box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.55),
-        0 4px 16px rgba(0, 0, 0, 0.35);
-    background-image: radial-gradient(ellipse at 50% 0%, rgba(217, 185, 114, 0.1), transparent 55%);
+        0 34px 90px rgba(0, 0, 0, 0.5),
+        0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .invite-card::before {
     content: "";
     position: absolute;
     inset: 12px;
-    border: 1px solid rgba(182, 143, 64, 0.42);
+    border: 1px solid rgba(194, 154, 67, 0.45);
     pointer-events: none;
 }
 
@@ -638,7 +656,7 @@ body.envelope-locked {
     height: 28px;
     color: var(--gold);
     pointer-events: none;
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
 .corner-mark.tl { top: 18px; left: 18px; }
@@ -655,52 +673,55 @@ body.envelope-locked {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
     font-size: clamp(1.15rem, 3vw, 1.45rem);
-    color: var(--crimson);
+    color: var(--red);
     line-height: 1.4;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
 }
 
 .couple-title {
-    margin: 0.25rem 0 1.25rem;
+    margin: 0.2rem 0 0.35rem;
 }
 
 .couple-title .name-script {
     display: block;
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(2.5rem, 8.8vw, 4.65rem);
-    color: var(--crimson);
+    font-size: clamp(3.3rem, 11vw, 5.4rem);
+    color: var(--red);
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.06;
 }
 
-.couple-title .name-amp {
-    display: block;
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(1.85rem, 5vw, 2.65rem);
-    color: var(--gold);
-    line-height: 1;
-    margin: 0.05rem 0;
+.formal-names-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.98rem, 2.6vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
 }
 
+/* Bolded Wedding Date Lockup */
 .date-strip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    padding: 0.6rem 1.4rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    font-size: clamp(0.74rem, 2.2vw, 0.84rem);
-    font-weight: 500;
+    padding: 0.7rem 1.65rem;
+    border-top: 1.5px solid var(--gold);
+    border-bottom: 1.5px solid var(--gold);
+    font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0.25rem 0 1.15rem;
+    color: var(--ink);
+    margin: 0.25rem 0 1.2rem;
 }
 
 .date-strip .date-main {
-    color: var(--crimson);
-    font-weight: 600;
+    color: var(--red);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 2.8vw, 1.12rem);
 }
 
 .date-strip .date-pip {
@@ -709,14 +730,15 @@ body.envelope-locked {
 
 .hero-venue-name {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(1.28rem, 3.8vw, 1.6rem);
-    font-weight: 600;
+    font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.25;
 }
 
 .hero-venue-sub {
-    font-size: clamp(0.82rem, 2.4vw, 0.9rem);
+    font-size: clamp(0.84rem, 2.4vw, 0.94rem);
+    font-weight: 500;
     color: var(--ink-soft);
     margin-top: 0.25rem;
 }
@@ -726,7 +748,7 @@ body.envelope-locked {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.85rem;
-    margin-top: 1.4rem;
+    margin-top: 1.45rem;
 }
 
 /* Twin Gold Cannons */
@@ -742,14 +764,14 @@ body.envelope-locked {
 .cannon-art {
     width: clamp(86px, 16vw, 150px);
     height: auto;
-    filter: drop-shadow(0 5px 8px rgba(34, 4, 7, 0.15));
+    filter: drop-shadow(0 5px 8px rgba(34, 4, 7, 0.18));
     cursor: pointer;
     pointer-events: auto;
     transition: filter 0.3s ease;
 }
 
 .cannon-art:hover {
-    filter: drop-shadow(0 8px 14px rgba(182, 143, 64, 0.4));
+    filter: drop-shadow(0 8px 14px rgba(194, 154, 67, 0.45));
 }
 
 .cannon-mirror {
@@ -811,14 +833,14 @@ body.envelope-locked {
 }
 
 .btn-solid {
-    background: var(--crimson);
-    color: var(--paper);
-    border: 1px solid var(--crimson);
+    background: var(--red);
+    color: var(--white);
+    border: 1px solid var(--red);
 }
 
 .btn-solid:hover {
-    background: var(--crimson-hover);
-    border-color: var(--crimson-hover);
+    background: var(--red-deep);
+    border-color: var(--red-deep);
 }
 
 .btn-ghost {
@@ -828,8 +850,8 @@ body.envelope-locked {
 }
 
 .btn-ghost:hover {
-    border-color: var(--crimson);
-    color: var(--crimson);
+    border-color: var(--red);
+    color: var(--red);
 }
 
 .btn-solid:active,
@@ -845,11 +867,11 @@ body.envelope-locked {
    6. FULL-BLEED VENUE & COUNTDOWN EDITORIAL SPLIT (CrewsInn)
    ===================================================================== */
 .venue-feature {
-    background: linear-gradient(180deg, #43080E 0%, #270408 100%);
-    color: var(--paper);
+    background: linear-gradient(180deg, #8F0006 0%, #4A0004 100%);
+    color: var(--white);
     padding: clamp(3rem, 7vw, 5rem) 0;
-    border-top: 1px solid rgba(217, 185, 114, 0.45);
-    border-bottom: 1px solid rgba(217, 185, 114, 0.45);
+    border-top: 1px solid rgba(223, 190, 111, 0.45);
+    border-bottom: 1px solid rgba(223, 190, 111, 0.45);
 }
 
 .venue-grid {
@@ -862,7 +884,7 @@ body.envelope-locked {
 .venue-media {
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(217, 185, 114, 0.4);
+    border: 1px solid rgba(223, 190, 111, 0.45);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
@@ -877,9 +899,9 @@ body.envelope-locked {
     position: absolute;
     left: 1rem;
     bottom: 1rem;
-    background: rgba(253, 251, 247, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     padding: 0.5rem 1rem;
-    border: 1px solid rgba(182, 143, 64, 0.55);
+    border: 1px solid rgba(194, 154, 67, 0.6);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -890,12 +912,17 @@ body.envelope-locked {
 }
 
 .eyebrow {
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--gold-deep);
     margin-bottom: 0.45rem;
+}
+
+.eyebrow.bold-date {
+    color: var(--red);
+    font-size: 0.82rem;
 }
 
 .venue-feature .eyebrow {
@@ -905,19 +932,19 @@ body.envelope-locked {
 .editorial-h2 {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(1.8rem, 4.2vw, 2.45rem);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.15;
     color: var(--ink);
     margin-bottom: 0.55rem;
 }
 
 .venue-feature .editorial-h2 {
-    color: var(--paper);
+    color: var(--white);
 }
 
 .venue-place {
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--gold-pale);
@@ -926,15 +953,15 @@ body.envelope-locked {
 
 .venue-note {
     font-size: 0.96rem;
-    color: rgba(253, 251, 247, 0.8);
+    color: rgba(255, 255, 255, 0.86);
     margin-bottom: 1.75rem;
 }
 
 .mini-countdown {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid rgba(217, 185, 114, 0.28);
-    border-bottom: 1px solid rgba(217, 185, 114, 0.28);
+    border-top: 1px solid rgba(223, 190, 111, 0.32);
+    border-bottom: 1px solid rgba(223, 190, 111, 0.32);
     padding: 1rem 0;
     margin-bottom: 1.75rem;
     text-align: center;
@@ -943,10 +970,10 @@ body.envelope-locked {
 .cd-num {
     display: block;
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(1.8rem, 4vw, 2.35rem);
-    font-weight: 600;
+    font-size: clamp(1.85rem, 4vw, 2.4rem);
+    font-weight: 700;
     line-height: 1;
-    color: var(--paper);
+    color: var(--white);
 }
 
 .cd-lbl {
@@ -967,7 +994,7 @@ body.envelope-locked {
 .venue-feature .btn-solid {
     background: var(--gold-light);
     border-color: var(--gold-light);
-    color: var(--oxblood-dark);
+    color: var(--red-dark);
 }
 
 .venue-feature .btn-solid:hover {
@@ -976,8 +1003,8 @@ body.envelope-locked {
 }
 
 .venue-feature .btn-ghost {
-    color: var(--paper);
-    border-color: rgba(217, 185, 114, 0.48);
+    color: var(--white);
+    border-color: rgba(223, 190, 111, 0.55);
 }
 
 .venue-feature .btn-ghost:hover {
@@ -986,10 +1013,62 @@ body.envelope-locked {
 }
 
 /* =====================================================================
-   7. BORDERLESS TIMETABLE SCHEDULE (Directly on Ivory)
+   6B. GUNNIN' FOREVER QUOTE & CANNON SECTION DIVIDERS
+   ===================================================================== */
+.gunners-quote-band {
+    padding: clamp(2.75rem, 6vw, 4rem) 0 clamp(0.5rem, 2vw, 1.25rem);
+    text-align: center;
+    background: var(--white);
+}
+
+.section-cannon-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    max-width: 320px;
+    margin: 0 auto 1.1rem;
+}
+
+.section-cannon-crest.crest-top {
+    margin-bottom: 2.25rem;
+}
+
+.crest-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.mini-cannon {
+    width: 56px;
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(74, 0, 4, 0.14));
+}
+
+.gunners-quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    color: var(--red);
+    line-height: 1.1;
+}
+
+.gunners-sub {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-top: 0.5rem;
+}
+
+/* =====================================================================
+   7. BORDERLESS TIMETABLE SCHEDULE (Directly on Pure White)
    ===================================================================== */
 .schedule-section {
-    padding: clamp(3.5rem, 8vw, 5.5rem) 0;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 5.5rem);
+    background: var(--white);
 }
 
 .section-head {
@@ -1001,7 +1080,7 @@ body.envelope-locked {
     font-family: 'Great Vibes', cursive;
     font-size: clamp(2.65rem, 7vw, 3.85rem);
     font-weight: 400;
-    color: var(--crimson);
+    color: var(--red);
     line-height: 1.1;
 }
 
@@ -1017,20 +1096,21 @@ body.envelope-locked {
     gap: 1.5rem;
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--line-soft);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
 .tt-time {
-    font-size: 0.86rem;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--crimson);
+    color: var(--red);
     white-space: nowrap;
 }
 
 .tt-body h3 {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.35rem;
-    font-weight: 600;
+    font-size: 1.38rem;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.2;
 }
@@ -1042,13 +1122,13 @@ body.envelope-locked {
 }
 
 /* =====================================================================
-   8. ATTIRE & BANKING DETAILS SPREAD (Side-by-Side)
+   8. ATTIRE & ANSA BANK DETAILS SPREAD
    ===================================================================== */
 .details-band {
-    background: var(--sand);
+    background: var(--offwhite);
     border-top: 1px solid var(--line-soft);
     border-bottom: 1px solid var(--line-soft);
-    padding: clamp(3.5rem, 8vw, 5.25rem) 0;
+    padding: clamp(3.25rem, 7vw, 5rem) 0;
 }
 
 .details-columns {
@@ -1074,18 +1154,18 @@ body.envelope-locked {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border: 2px solid var(--paper);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.dot-oxblood { background: #4A0A10; }
-.dot-crimson { background: #8B141D; }
-.dot-gold { background: #C29B47; }
-.dot-ivory { background: #F8F4EC; border-color: rgba(182, 143, 64, 0.45); }
+.dot-red { background: #EF0107; }
+.dot-deep { background: #960006; }
+.dot-gold { background: #C29A43; }
+.dot-white { background: #FFFFFF; border-color: rgba(194, 154, 67, 0.55); }
 .dot-black { background: #1D1819; }
 
 .bank-list {
-    background: var(--paper);
+    background: var(--white);
     border: 1px solid var(--line);
     padding: 0.25rem 1.25rem;
 }
@@ -1110,7 +1190,7 @@ body.envelope-locked {
 .bank-lbl {
     display: block;
     font-size: 0.68rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--gold-deep);
@@ -1118,8 +1198,8 @@ body.envelope-locked {
 
 .bank-val {
     display: block;
-    font-size: 0.96rem;
-    font-weight: 500;
+    font-size: 0.98rem;
+    font-weight: 600;
     color: var(--ink);
     word-break: break-word;
 }
@@ -1150,14 +1230,14 @@ body.envelope-locked {
 }
 
 .field-copy-btn:hover {
-    border-color: var(--crimson);
-    color: var(--crimson);
+    border-color: var(--red);
+    color: var(--red);
 }
 
 .field-copy-btn.is-copied {
-    background: var(--crimson);
-    border-color: var(--crimson);
-    color: var(--paper);
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
 }
 
 /* =====================================================================
@@ -1165,23 +1245,18 @@ body.envelope-locked {
    ===================================================================== */
 .rsvp-section {
     padding: clamp(3.5rem, 8vw, 5.5rem) 0;
+    background: var(--white);
 }
 
 .rsvp-form {
-    background: var(--paper);
+    background: var(--white);
     border: 1px solid var(--line);
     padding: clamp(1.75rem, 5vw, 3rem);
-    box-shadow: 0 20px 50px rgba(34, 4, 7, 0.06);
+    box-shadow: 0 20px 50px rgba(74, 0, 4, 0.06);
 }
 
 .field-group {
     margin-bottom: 1.35rem;
-}
-
-.field-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
 }
 
 .field-group label {
@@ -1199,8 +1274,8 @@ body.envelope-locked {
 .field-group textarea {
     width: 100%;
     padding: 0.75rem 0.9rem;
-    border: 1px solid rgba(182, 143, 64, 0.42);
-    background: var(--ivory);
+    border: 1px solid rgba(194, 154, 67, 0.48);
+    background: var(--offwhite);
     color: var(--ink);
     font-family: inherit;
     font-size: max(16px, 0.95rem);
@@ -1212,8 +1287,8 @@ body.envelope-locked {
 .field-group select:focus,
 .field-group textarea:focus {
     outline: none;
-    border-color: var(--crimson);
-    background: var(--paper);
+    border-color: var(--red);
+    background: var(--white);
 }
 
 .seg-grid {
@@ -1239,7 +1314,7 @@ body.envelope-locked {
     min-height: 46px;
     padding: 0.7rem 0.75rem;
     border: 1px solid var(--line);
-    background: var(--ivory);
+    background: var(--offwhite);
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--ink-soft);
@@ -1250,14 +1325,14 @@ body.envelope-locked {
 }
 
 .seg-btn input[type="radio"]:checked + span {
-    background: var(--crimson);
-    border-color: var(--crimson);
-    color: var(--paper);
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
 }
 
 .rsvp-confirmation {
     display: none;
-    background: var(--paper);
+    background: var(--white);
     border: 1px solid var(--line);
     padding: 2.5rem 1.75rem;
     text-align: center;
@@ -1271,7 +1346,7 @@ body.envelope-locked {
     font-family: 'Great Vibes', cursive;
     font-size: 2.75rem;
     font-weight: 400;
-    color: var(--crimson);
+    color: var(--red);
     margin-bottom: 0.45rem;
 }
 
@@ -1297,7 +1372,7 @@ body.envelope-locked {
 }
 
 .wa-direct-links a {
-    color: var(--crimson);
+    color: var(--red);
     font-weight: 600;
     text-decoration: none;
 }
@@ -1310,23 +1385,24 @@ body.envelope-locked {
    10. FOOTER
    ===================================================================== */
 .site-footer {
-    background: linear-gradient(180deg, #3D070C 0%, #1C0305 100%);
-    color: rgba(253, 251, 247, 0.8);
+    background: linear-gradient(180deg, #8F0006 0%, #3A0003 100%);
+    color: rgba(255, 255, 255, 0.86);
     text-align: center;
     padding: 3.75rem 1.5rem 5rem;
-    border-top: 1px solid rgba(217, 185, 114, 0.45);
+    border-top: 1px solid rgba(223, 190, 111, 0.48);
 }
 
 .footer-names {
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-size: clamp(2.6rem, 7vw, 3.6rem);
     color: var(--gold-pale);
     line-height: 1.1;
 }
 
 .footer-date {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     letter-spacing: 0.32em;
     margin: 0.4rem 0 1.5rem;
 }
@@ -1339,15 +1415,15 @@ body.envelope-locked {
 }
 
 .footer-cannons svg {
-    width: 64px;
+    width: 66px;
     height: auto;
-    opacity: 0.88;
+    opacity: 0.92;
 }
 
 .footer-credit {
     font-size: 0.82rem;
     letter-spacing: 0.04em;
-    color: rgba(253, 251, 247, 0.72);
+    color: rgba(255, 255, 255, 0.78);
     max-width: 440px;
     margin: 0 auto;
     line-height: 1.6;
@@ -1376,10 +1452,6 @@ body.envelope-locked {
 .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
-}
-
-.tt-row {
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
 .schedule-section .reveal .tt-row {
@@ -1445,8 +1517,12 @@ body.envelope-locked {
     .date-strip {
         gap: 0.45rem;
         padding: 0.55rem 0.6rem;
-        font-size: 0.7rem;
+        font-size: 0.74rem;
         letter-spacing: 0.11em;
+    }
+
+    .date-strip .date-main {
+        font-size: 0.85rem;
     }
 
     .hero-cta-row {
@@ -1481,10 +1557,6 @@ body.envelope-locked {
         grid-template-columns: 82px 1fr;
         gap: 0.9rem;
         padding: 1rem 0;
-    }
-
-    .field-row {
-        grid-template-columns: 1fr;
     }
 
     .seg-grid {

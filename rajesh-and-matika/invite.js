@@ -619,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const wishes = (data.get('message') || '').toString().trim();
 
         const lines = [
-            '*Wedding RSVP — Rajesh & Matika (14 Feb 2027)*',
+            '*Wedding RSVP — Raj & Sam (14 Feb 2027)*',
             '',
             `*Guest:* ${guestName}`,
             `*Side:* ${side}`,
