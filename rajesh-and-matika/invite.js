@@ -567,9 +567,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 'DTSTAMP:20261205T000000Z',
                 'DTSTART:20270214T183000Z',
                 'DTEND:20270215T030000Z',
-                'SUMMARY:Wedding & Reception of Rajesh Maharajh & Matika Joseph',
+                'SUMMARY:Wedding & Reception of Raj & Sam (Rajesh & Matika)',
                 'LOCATION:CrewsInn Hotel & Yachting Centre, Chaguaramas, Trinidad & Tobago',
-                'DESCRIPTION:2:30 PM Guest Arrival | 3:00 PM Ceremony | 3:30 PM Photos & Cocktail Hour | 4:30 PM Reception | 5:30 PM Dinner | 6:30 PM Cake Cutting, Bouquet Toss & Games | 7:00 PM Dancing. Dress Code: Formal.',
+                'DESCRIPTION:2:30 PM Guest Arrival | 3:00 PM Ceremony | 3:45 PM Photos & Cocktail Hour | 5:00 PM Reception | 5:30 PM Dinner | 6:30 PM Cake Cutting, Bouquet Toss & Games | 7:00 PM - 12:00 AM Dancing. Dress Code: Formal.',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
