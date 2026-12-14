@@ -593,28 +593,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const rsvpConfirmation = document.getElementById('rsvpConfirmation');
     const rsvpConfirmMsg = document.getElementById('rsvpConfirmMsg');
     const rsvpWaFallback = document.getElementById('rsvpWaFallback');
-    const attendingFields = document.getElementById('attendingFields');
-    const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
     const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
-
-    function toggleAttendingFields() {
-        const chosen = document.querySelector('input[name="attendance"]:checked');
-        if (!attendingFields || !chosen) return;
-        if (chosen.value === 'Regretfully Declines') {
-            attendingFields.classList.add('hidden-field');
-        } else {
-            attendingFields.classList.remove('hidden-field');
-        }
-    }
-
-    attendanceInputs.forEach((input) => input.addEventListener('change', toggleAttendingFields));
-    toggleAttendingFields();
 
     function buildWhatsAppUrl(data, waNumber) {
         const guestName = (data.get('guest-name') || '').toString().trim();
         const side = (data.get('rsvp-side') || '').toString().trim();
         const attendance = (data.get('attendance') || '').toString().trim();
-        const guestCount = (data.get('guest-count') || '1').toString().trim();
         const phone = (data.get('phone') || '').toString().trim();
         const wishes = (data.get('message') || '').toString().trim();
 
@@ -625,10 +609,6 @@ document.addEventListener('DOMContentLoaded', () => {
             `*Side:* ${side}`,
             `*Response:* ${attendance}`
         ];
-
-        if (attendance !== 'Regretfully Declines') {
-            lines.push(`*Guests Attending:* ${guestCount}`);
-        }
 
         if (phone) lines.push(`*Contact:* ${phone}`);
         if (wishes) lines.push(`*Message:* ${wishes}`);
