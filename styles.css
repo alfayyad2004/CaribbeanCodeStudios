@@ -967,7 +967,7 @@ body.js-loaded .reveal.active {
     transform: rotate(-45deg);
 }
 
-.active .icon-chevron {
+.accordion-item.active .icon-chevron {
     transform: rotate(180deg);
 }
 
@@ -978,7 +978,7 @@ body.js-loaded .reveal.active {
     background: rgba(255, 255, 255, 0.02);
 }
 
-.active .accordion-content {
+.accordion-item.active .accordion-content {
     max-height: 1000px;
     transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
 }
