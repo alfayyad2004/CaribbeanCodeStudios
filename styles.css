@@ -2396,3 +2396,55 @@ body.js-loaded .reveal.active {
         gap: 1.75rem;
     }
 }
+
+
+/* ============ Direct WhatsApp Service Inquiry Chips ============ */
+.wa-topic-box {
+    margin-top: 1.75rem;
+}
+
+.wa-topic-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    margin-bottom: 0.85rem;
+}
+
+.wa-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.wa-topic-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.wa-topic-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.wa-topic-featured {
+    border-color: rgba(252, 163, 17, 0.55);
+}
+
+@media (max-width: 600px) {
+    .wa-topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
