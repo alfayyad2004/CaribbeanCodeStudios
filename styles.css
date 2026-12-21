@@ -2320,3 +2320,79 @@ body.js-loaded .reveal.active {
         margin-bottom: 0.65rem;
     }
 }
+
+
+/* ============ Homepage Cleanup: Balanced Work Grid, Industry Pills & Expanders ============ */
+.home-projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.industry-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.industry-pills .industry-link-item {
+    min-height: auto;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.seo-expand-box {
+    text-align: center;
+}
+
+.seo-expand-summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    list-style: none;
+    transition: var(--transition);
+}
+
+.seo-expand-summary::-webkit-details-marker {
+    display: none;
+}
+
+.seo-expand-summary::after {
+    content: "+";
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.seo-expand-box[open] .seo-expand-summary::after {
+    content: "−";
+}
+
+.seo-expand-summary:hover {
+    border-color: var(--primary);
+    background: rgba(0, 168, 150, 0.12);
+}
+
+.seo-expand-inner {
+    margin-top: 2.5rem;
+    text-align: left;
+}
+
+@media (max-width: 968px) {
+    .home-projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}

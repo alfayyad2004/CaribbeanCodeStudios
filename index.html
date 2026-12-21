@@ -169,14 +169,11 @@
             <a href="#hero" class="logo" title="CaribbeanCodeStudios - #1 Web Design Trinidad">CaribbeanCodeStudios</a>
 
             <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
-                <li><a href="projects" class="highlight-link">Projects</a></li>
+                <li><a href="#work" class="highlight-link">Work</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#wedding-invites">Wedding Invites</a></li>
                 <li><a href="about">About</a></li>
                 <li><a href="blog">Blog</a></li>
-                <li><a href="#website-types">Website Types</a></li>
-                <li><a href="#wedding-invites">Wedding Invites</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact" class="btn btn-primary">Start Your Site</a></li>
             </ul>
             <button class="menu-toggle" aria-label="Toggle Menu">
@@ -282,7 +279,7 @@
                         See our latest projects for Caribbean businesses.</p>
                 </div>
 
-                <div class="projects-grid">
+                <div class="projects-grid home-projects-grid">
                     <!-- Project New: The Fuel Haus -->
                     <div class="project-card reveal" data-tilt>
                         <div class="project-image-wrapper">
@@ -599,9 +596,11 @@
                     </div>
                 </div>
 
-                <!-- Comparison Table -->
-                <div class="comparison-container reveal">
-                    <h3 class="text-center mb-3">Comparison at a Glance</h3>
+                <!-- Comparison Table (Expandable to keep page clean while preserving 100% SEO) -->
+                <details class="seo-expand-box reveal">
+                    <summary class="seo-expand-summary">Compare Static vs. Dynamic vs. System-Integrated</summary>
+                    <div class="comparison-container" style="margin-top: 1.5rem;">
+                        <h3 class="text-center mb-3">Comparison at a Glance</h3>
                     <div class="table-responsive">
                         <table class="comparison-table">
                             <thead>
@@ -659,6 +658,7 @@
                         </table>
                     </div>
                 </div>
+                </details>
 
                 <div class="text-center mt-5 reveal">
                     <p class="premium-notice"><strong>Our Current Specialty:</strong> We specialize in
@@ -679,7 +679,7 @@
                     <p class="reveal text-muted narrow mx-auto">Specific solutions for Trinidad and Tobago business
                         sectors.</p>
                 </div>
-                <div class="grid-4 reveal">
+                <div class="industry-pills reveal">
                     <a href="websites/lawyers" class="industry-link-item">Lawyers & Law Firms</a>
                     <a href="websites/doctors" class="industry-link-item">Doctors & Healthcare</a>
                     <a href="websites/accountants" class="industry-link-item">Accountants & Finance</a>
@@ -771,6 +771,26 @@
                                         lock-in clauses or hidden ownership terms.</p>
                                 </div>
                             </div>
+                            <div class="accordion-item">
+                                <button class="accordion-header">
+                                    <span>How long does it take to build a website?</span>
+                                    <i class="icon-chevron"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <p>Most static websites are completed within 3 to 7 business days, depending on
+                                        project scope and how quickly content is provided.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="seo-expand-box reveal" style="margin-top: 2rem;">
+                        <summary class="seo-expand-summary">More FAQs (Hosting, Social Media &amp; Process)</summary>
+                        <div class="seo-expand-inner">
+                    <!-- Hosting & Care FAQs -->
+                    <div class="faq-category">
+                        <h3 class="category-title">Hosting &amp; Care Plans</h3>
+                        <div class="accordion">
                             <div class="accordion-item">
                                 <button class="accordion-header">
                                     <span>Where is my website hosted?</span>
@@ -894,20 +914,9 @@
                     </div>
 
                     <!-- Project Process FAQs -->
-                    <div class="faq-category reveal">
+                    <div class="faq-category">
                         <h3 class="category-title">Project Process</h3>
                         <div class="accordion">
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>How long does it take to build a website?</span>
-                                    <i class="icon-chevron"></i>
-                                </button>
-                                <div class="accordion-content">
-                                    <p>Most static websites are completed within 3 to 7 business days, depending on
-                                        project
-                                        scope and how quickly content is provided.</p>
-                                </div>
-                            </div>
                             <div class="accordion-item">
                                 <button class="accordion-header">
                                     <span>Can I update or expand my website later?</span>
@@ -931,6 +940,8 @@
                             </div>
                         </div>
                     </div>
+                        </div>
+                    </details>
                 </div>
 
                 <div class="text-center mt-5 reveal">
@@ -947,9 +958,11 @@
         <section id="contact" class="contact containerSection">
             <div class="container narrow text-center">
                 <h2 class="reveal">Ready to launch?</h2>
-                <p class="reveal">CaribbeanCodeStudios is based in Trinidad but available to the entire Caribbean.
-                    Reach
-                    out to us at <strong>caribbeancodestudios@gmail.com</strong> or fill out the form below.</p>
+                <p class="reveal">CaribbeanCodeStudios is based in Trinidad and serves the entire Caribbean.
+                    Message us directly on WhatsApp, email <strong>caribbeancodestudios@gmail.com</strong>, or fill out the form below.</p>
+                <div class="hero-btns justify-center reveal" style="margin-top: 1.5rem;">
+                    <a href="https://wa.me/18683256906" target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp</a>
+                </div>
                 <form class="contact-form reveal" name="contact" method="POST" data-netlify="true"
                     data-netlify-honeypot="bot-field">
                     <input type="hidden" name="form-name" value="contact">
@@ -1030,7 +1043,7 @@
 
             <div class="footer-bottom">
                 <div class="footer-legal">
-                    <p>&copy; 2025 <span class="text-gradient">CaribbeanCodeStudios</span>. All rights reserved.</p>
+                    <p>&copy; 2026 <span class="text-gradient">CaribbeanCodeStudios</span>. All rights reserved.</p>
                 </div>
                 <div class="footer-meta">
                     <a href="/sitemap.xml">Sitemap</a>
