@@ -2522,6 +2522,24 @@ body.js-loaded .reveal.active {
     box-shadow: 0 24px 60px rgba(0, 168, 150, 0.14);
 }
 
+.events-eyebrow {
+    display: inline-block;
+    padding: 0.45rem 1.15rem;
+    border-radius: 999px;
+    background: rgba(0, 168, 150, 0.14);
+    border: 1px solid rgba(0, 168, 150, 0.35);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+}
+
+.project-image-top {
+    object-position: center 20%;
+}
+
 @media (max-width: 768px) {
     .events-hero {
         padding: 7.5rem 0 3.25rem;
