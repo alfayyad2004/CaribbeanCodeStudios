@@ -4,321 +4,522 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rene &amp; Paul | Wedding Invitation — 14 February 2027</title>
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>Rene &amp; Paul | Wedding Invitation | 14 February 2027</title>
     <meta name="description"
         content="You are warmly invited to celebrate the wedding of Rene & Paul on Sunday, 14 February 2027 in Trinidad & Tobago.">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#5A1828">
 
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Rene & Paul Wedding">
-    <meta property="og:title" content="Rene & Paul | Wedding Invitation — 14 February 2027">
+    <meta property="og:locale" content="en_TT">
+    <meta property="og:url" content="https://caribbeancodestudios.com/rene-and-paul">
+    <meta property="og:title" content="Rene & Paul | Wedding Invitation, 14 Feb 2027">
     <meta property="og:description"
-        content="Tap to open your digital wedding invitation for Rene & Paul — Sunday, 14 February 2027.">
+        content="Tap to open your invitation to the wedding of Rene & Paul, Sunday 14 February 2027.">
     <meta property="og:image" content="https://caribbeancodestudios.com/rene-and-paul/conservatory-floral.jpg">
+    <meta property="og:image:alt" content="Rene & Paul Wedding Invitation">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google Fonts: Luxury Editorial Serif + Calligraphy -->
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="invite.css">
 </head>
 
-<body>
-    <!-- Subtle Ambient Candlelight Dust -->
+<body class="envelope-locked">
+    <!-- SVG Sprite: Floral Sprays & Icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="flRose" cx="42%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#A3374F" />
+                <stop offset="55%" stop-color="#6E1F31" />
+                <stop offset="100%" stop-color="#3A0E18" />
+            </radialGradient>
+            <radialGradient id="flPeony" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#FFF4F6" />
+                <stop offset="50%" stop-color="#F0CCD5" />
+                <stop offset="100%" stop-color="#D79CAC" />
+            </radialGradient>
+            <linearGradient id="flLeaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#AEB892" />
+                <stop offset="100%" stop-color="#66724D" />
+            </linearGradient>
+            <linearGradient id="flCalla" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#EDE6D6" />
+            </linearGradient>
+            <path id="flLeafShape" d="M0 0 C 8 -9 24 -10 36 0 C 24 10 8 9 0 0 Z" />
+        </defs>
+
+        <symbol id="floral-spray" viewBox="0 0 240 170">
+            <!-- Stems -->
+            <path d="M120 122 C 92 114 62 116 28 132" fill="none" stroke="#66724D" stroke-width="2" />
+            <path d="M120 122 C 150 108 182 106 216 118" fill="none" stroke="#66724D" stroke-width="2" />
+            <!-- Sage Leaves -->
+            <g fill="url(#flLeaf)" stroke="#55603F" stroke-width="0.8">
+                <use href="#flLeafShape" transform="translate(30 132) rotate(-168)" />
+                <use href="#flLeafShape" transform="translate(56 120) rotate(-205)" />
+                <use href="#flLeafShape" transform="translate(76 136) rotate(150)" />
+                <use href="#flLeafShape" transform="translate(182 108) rotate(-18)" />
+                <use href="#flLeafShape" transform="translate(206 120) rotate(14)" />
+                <use href="#flLeafShape" transform="translate(164 132) rotate(32)" />
+                <use href="#flLeafShape" transform="translate(98 84) rotate(-128)" />
+                <use href="#flLeafShape" transform="translate(146 82) rotate(-54)" />
+            </g>
+            <!-- Trailing Burgundy Amaranthus -->
+            <g fill="#6E1F31">
+                <circle cx="110" cy="134" r="3" /><circle cx="108" cy="141" r="2.8" /><circle cx="105" cy="148" r="2.6" />
+                <circle cx="103" cy="155" r="2.3" /><circle cx="101" cy="161" r="2" /><circle cx="100" cy="166" r="1.6" />
+                <circle cx="136" cy="134" r="2.8" /><circle cx="139" cy="141" r="2.6" /><circle cx="141" cy="148" r="2.3" />
+                <circle cx="143" cy="154" r="2" /><circle cx="144" cy="159" r="1.6" />
+            </g>
+            <!-- White Calla Lilies -->
+            <g stroke="#D5CBB4" stroke-width="0.8">
+                <path d="M0 0 C -7 -18 -3 -35 10 -46 C 15 -31 19 -16 8 0 Z" fill="url(#flCalla)"
+                    transform="translate(158 90) rotate(28)" />
+                <path d="M0 0 C -7 -18 -3 -35 10 -46 C 15 -31 19 -16 8 0 Z" fill="url(#flCalla)"
+                    transform="translate(82 92) rotate(-38)" />
+            </g>
+            <path d="M161 86 L 171 62" stroke="#E2BE55" stroke-width="2" stroke-linecap="round" />
+            <path d="M84 88 L 70 66" stroke="#E2BE55" stroke-width="2" stroke-linecap="round" />
+            <!-- Blush Peony -->
+            <g>
+                <circle cx="152" cy="108" r="25" fill="url(#flPeony)" />
+                <ellipse cx="140" cy="100" rx="11" ry="8" fill="#F7DCE3" opacity="0.9" />
+                <ellipse cx="162" cy="98" rx="10" ry="7" fill="#F9E3E8" opacity="0.9" />
+                <ellipse cx="152" cy="118" rx="13" ry="7" fill="#E8B7C3" opacity="0.85" />
+                <circle cx="152" cy="106" r="11" fill="#F4D2DA" />
+                <circle cx="152" cy="106" r="5.5" fill="#E7B2BF" />
+            </g>
+            <!-- Deep Burgundy Garden Rose -->
+            <g>
+                <circle cx="108" cy="108" r="27" fill="url(#flRose)" />
+                <path d="M108 108 m-4 0 a4 4 0 1 1 8 0 a8 8 0 1 1 -16 0 a12 12 0 1 1 24 0 a16 16 0 1 1 -32 0 a20 20 0 1 1 40 0"
+                    fill="none" stroke="#2A0810" stroke-width="1.3" opacity="0.55" />
+                <path d="M92 96 Q 100 90 110 92" fill="none" stroke="#C25A72" stroke-width="1.2" opacity="0.6" />
+            </g>
+            <!-- Buds & Gold Accents -->
+            <circle cx="182" cy="96" r="9" fill="#EBC3CD" />
+            <circle cx="182" cy="96" r="4" fill="#D79CAC" />
+            <circle cx="70" cy="110" r="8.5" fill="#6E1F31" />
+            <circle cx="68" cy="108" r="3" fill="#A3374F" />
+            <g fill="#D4B05E">
+                <circle cx="128" cy="78" r="2" /><circle cx="196" cy="104" r="1.8" /><circle cx="48" cy="118" r="1.8" />
+                <circle cx="124" cy="140" r="1.6" />
+            </g>
+        </symbol>
+
+        <symbol id="corner-filigree" viewBox="0 0 40 40">
+            <path d="M2 38 L2 10 C2 5 5 2 10 2 L38 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M8 26 L8 12 C8 9.5 9.5 8 12 8 L26 8" fill="none" stroke="currentColor" stroke-width="0.85"
+                opacity="0.7" />
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+        </symbol>
+
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" fill="none"
+                stroke="currentColor" stroke-width="1.5" />
+        </symbol>
+    </svg>
+
     <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-    <!-- =========================================================
-         1. LUXURY ENVELOPE GATE WITH ACTUAL GOLD WAX SEAL
-         ========================================================= -->
-    <section id="envelopeOverlay" class="envelope-overlay" aria-label="Wedding Invitation Envelope">
-        <div class="envelope-stage">
-            <p class="envelope-prelude">You Are Cordially Invited</p>
-            <h2 class="envelope-couple-heading">Rene &amp; Paul</h2>
+    <!-- =====================================================================
+         1. SAGE ENVELOPE WITH THE COUPLE'S GOLD WAX SEAL
+         ===================================================================== -->
+    <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true"
+        aria-label="Open Wedding Invitation">
+        <canvas id="envelopeCanvas" class="envelope-canvas" aria-hidden="true"></canvas>
+
+        <svg class="env-floral env-floral-tl" viewBox="0 0 240 170" aria-hidden="true">
+            <use href="#floral-spray"></use>
+        </svg>
+        <svg class="env-floral env-floral-br" viewBox="0 0 240 170" aria-hidden="true">
+            <use href="#floral-spray"></use>
+        </svg>
+
+        <div class="envelope-header">
+            <p class="envelope-kicker">You Are Invited</p>
+            <h2 class="envelope-couple">Rene &amp; Paul</h2>
             <p class="envelope-date-line">14 &middot; 02 &middot; 2027</p>
+        </div>
 
-            <div id="envelopeBox" class="envelope-box" role="button" tabindex="0"
-                aria-label="Tap the gold wax seal to open the wedding invitation for Rene and Paul">
-                <!-- Inner Cotton Paper Card -->
-                <div class="envelope-inner-card">
-                    <span class="inner-card-top">Save the Date</span>
-                    <span class="inner-card-names">Rene &amp; Paul</span>
-                    <span class="inner-card-date">Sunday, 14 February 2027</span>
+        <div id="envelopeStage" class="envelope-stage" role="button" tabindex="0"
+            aria-label="Tap to break the gold wax seal and open Rene and Paul's invitation">
+            <div class="envelope-shell">
+                <div class="envelope-liner" aria-hidden="true"></div>
+                <div class="envelope-card">
+                    <span class="envelope-card-kicker">The Wedding Of</span>
+                    <span class="envelope-card-names">Rene &amp; Paul</span>
+                    <span class="envelope-card-date">14 Feb 2027</span>
                 </div>
-
-                <!-- Envelope Flaps (Ivory Cotton + Sage Silk Liner) -->
-                <div class="envelope-flap-left"></div>
-                <div class="envelope-flap-right"></div>
-                <div class="envelope-flap-bottom"></div>
-                <div class="envelope-flap-top"></div>
-
-                <!-- Client's Actual Gold Wax Seal -->
-                <div class="wax-seal-wrap">
-                    <img src="wax-seal.png" alt="Gold Wax Seal" class="wax-seal-img">
+                <div class="envelope-pocket" aria-hidden="true"></div>
+                <svg class="envelope-seams" viewBox="0 0 380 244" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline points="0,244 190,106 380,244" fill="none" stroke="rgba(243, 223, 162, 0.5)"
+                        stroke-width="1.2" />
+                </svg>
+                <div class="envelope-flap">
+                    <div class="envelope-flap-shape"></div>
+                    <svg class="envelope-flap-trim" viewBox="0 0 380 146" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline points="2,1 190,144 378,1" fill="none" stroke="rgba(243, 223, 162, 0.75)"
+                            stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="wax-seal">
+                    <img src="wax-seal.png" alt="" class="wax-seal-img" width="947" height="973">
                 </div>
             </div>
+        </div>
 
-            <button id="openInviteBtn" type="button" class="open-invite-btn">
+        <div class="envelope-footer">
+            <button id="openInviteBtn" class="open-invitation-btn" type="button">
                 Open Invitation
             </button>
-            <p class="envelope-note">Tap the wax seal to break the envelope</p>
+            <p class="envelope-sound-note">Tap the wax seal to open</p>
         </div>
-    </section>
+    </div>
 
-    <!-- =========================================================
-         2. EDITORIAL WEDDING INVITATION
-         ========================================================= -->
-    <div id="inviteShell" class="invite-shell is-hidden">
-        <!-- Minimal Editorial Header -->
-        <header class="top-nav">
-            <div class="nav-inner">
-                <a href="#top" class="nav-monogram">R &amp; P</a>
-                <nav class="nav-links" aria-label="Invitation sections">
-                    <a href="#venue">Celebration</a>
-                    <a href="#schedule">Schedule</a>
-                    <a href="#attire">Attire</a>
-                    <a href="#rsvp" class="nav-rsvp">RSVP</a>
+    <!-- =====================================================================
+         MAIN INVITATION SUITE
+         ===================================================================== -->
+    <div class="page-shell">
+        <header class="site-nav">
+            <div class="wrap nav-inner">
+                <a href="#top" class="nav-brand">R &amp; P</a>
+                <nav aria-label="Primary">
+                    <ul class="nav-links">
+                        <li><a href="#venue">Venue</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                        <li class="hide-xs"><a href="#gifts">Details</a></li>
+                        <li><a href="#rsvp" class="nav-rsvp">RSVP</a></li>
+                    </ul>
                 </nav>
             </div>
+            <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
         </header>
 
         <main id="top">
-            <!-- HERO: COTTON STATIONERY INVITATION CARD -->
+            <!-- HERO PRINTED INVITATION CARD -->
             <section class="hero-section">
                 <div class="wrap">
-                    <article class="stationery-card">
-                        <div class="stationery-frame">
-                            <p class="prelude-text">Together with their families</p>
-                            <p class="invite-subtitle">
-                                You are warmly invited to celebrate the marriage of
+                    <div class="invite-card">
+                        <svg class="corner-mark tl" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+                        <svg class="corner-mark tr" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+                        <svg class="corner-mark bl" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+                        <svg class="corner-mark br" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+
+                        <div class="invite-card-inner">
+                            <img src="wax-seal.png" alt="Rene and Paul gold wax seal" class="card-seal" width="947"
+                                height="973">
+
+                            <p class="invite-prelude">
+                                Together with their families, you are warmly<br>
+                                invited to celebrate the wedding of
                             </p>
 
-                            <h1 class="couple-names">
-                                Rene <span class="amp">&amp;</span> Paul
+                            <h1 class="couple-title">
+                                <span class="name-script">Rene &amp; Paul</span>
                             </h1>
 
-                            <div class="date-banner">
+                            <div class="date-strip" aria-label="Sunday, 14 February 2027">
                                 <span>Sunday</span>
-                                <span class="sep" aria-hidden="true"></span>
-                                <strong class="date-bold">14 February 2027</strong>
-                                <span class="sep" aria-hidden="true"></span>
-                                <span>Trinidad &amp; Tobago</span>
+                                <span class="date-pip">&bull;</span>
+                                <span class="date-main">14 Feb 2027</span>
+                                <span class="date-pip">&bull;</span>
+                                <span>Trinidad</span>
                             </div>
 
-                            <!-- Minimal Editorial Countdown -->
-                            <div class="countdown-editorial" aria-label="Countdown to wedding day">
-                                <div class="cd-unit">
-                                    <span id="cdDays" class="cd-num">--</span>
-                                    <span class="cd-lbl">Days</span>
-                                </div>
-                                <span class="cd-divider" aria-hidden="true"></span>
-                                <div class="cd-unit">
-                                    <span id="cdHours" class="cd-num">--</span>
-                                    <span class="cd-lbl">Hours</span>
-                                </div>
-                                <span class="cd-divider" aria-hidden="true"></span>
-                                <div class="cd-unit">
-                                    <span id="cdMins" class="cd-num">--</span>
-                                    <span class="cd-lbl">Minutes</span>
-                                </div>
-                                <span class="cd-divider" aria-hidden="true"></span>
-                                <div class="cd-unit">
-                                    <span id="cdSecs" class="cd-num">--</span>
-                                    <span class="cd-lbl">Seconds</span>
-                                </div>
-                            </div>
+                            <p class="hero-venue-name">Venue To Be Announced</p>
+                            <p class="hero-venue-sub">Ceremony at 3:00 PM &nbsp;&middot;&nbsp; Please be seated by 2:30 PM</p>
 
-                            <div class="hero-actions">
-                                <a href="#rsvp" class="btn-editorial-dark">Kindly RSVP</a>
-                                <a href="#venue" class="btn-editorial-outline">The Celebration</a>
+                            <div class="hero-cta-row">
+                                <a href="#rsvp" class="btn-solid">Kindly RSVP</a>
+                                <a href="#schedule" class="btn-ghost">Day Schedule</a>
                             </div>
                         </div>
-                    </article>
 
-                    <a href="#venue" class="scroll-cue">
-                        <span>Scroll to explore</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6" />
+                        <!-- Twin Floral Sprays (Bloom when invite opens) -->
+                        <div id="heroCannons" class="hero-cannons" aria-hidden="true">
+                            <svg id="heroCannonLeft" class="cannon-art hero-cannon-left" viewBox="0 0 240 170">
+                                <use href="#floral-spray"></use>
+                            </svg>
+                            <svg id="heroCannonRight" class="cannon-art hero-cannon-right cannon-mirror"
+                                viewBox="0 0 240 170">
+                                <use href="#floral-spray"></use>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <a href="#venue" class="scroll-cue" aria-label="Scroll down for venue, schedule, and RSVP">
+                        <span class="scroll-cue-text">Scroll down for details &amp; RSVP</span>
+                        <svg class="scroll-cue-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </a>
                 </div>
             </section>
 
-            <!-- EDITORIAL CONSERVATORY VENUE FEATURE -->
-            <section id="venue" class="venue-editorial reveal">
-                <div class="wrap">
-                    <div class="venue-grid">
-                        <div class="venue-photo-frame">
-                            <img src="conservatory-floral.jpg"
-                                alt="Sunlit glasshouse conservatory reception with burgundy velvet runner, blush peonies, white calla lilies, and sage greenery"
-                                class="venue-photo" loading="lazy">
+            <!-- SAGE VENUE & COUNTDOWN FEATURE -->
+            <section id="venue" class="venue-feature">
+                <div class="wrap venue-grid reveal">
+                    <div class="venue-media">
+                        <img src="conservatory-floral.jpg"
+                            alt="Garden conservatory reception with burgundy velvet runners, blush peonies and sage greenery"
+                            class="venue-img" decoding="async">
+                        <div class="venue-tag">Sage &middot; Blush &middot; Burgundy</div>
+                    </div>
+
+                    <div class="venue-copy">
+                        <p class="eyebrow">The Celebration</p>
+                        <h2 class="editorial-h2">An Evening of Florals &amp; Forever</h2>
+                        <p class="venue-place">Trinidad &amp; Tobago &middot; Venue to follow</p>
+                        <p class="venue-note">
+                            Join us on Valentine&rsquo;s Day as we say &ldquo;I do&rdquo; surrounded by soft sage
+                            greenery, blush blooms, deep burgundy velvet and warm candlelight. Full venue details
+                            and map directions will be shared here soon.
+                        </p>
+
+                        <div class="mini-countdown" aria-label="Countdown to wedding day">
+                            <div class="cd-unit"><span id="cdDays" class="cd-num">--</span><span class="cd-lbl">Days</span></div>
+                            <div class="cd-unit"><span id="cdHours" class="cd-num">--</span><span class="cd-lbl">Hrs</span></div>
+                            <div class="cd-unit"><span id="cdMins" class="cd-num">--</span><span class="cd-lbl">Min</span></div>
+                            <div class="cd-unit"><span id="cdSecs" class="cd-num">--</span><span class="cd-lbl">Sec</span></div>
                         </div>
 
-                        <div class="venue-copy">
-                            <p class="eyebrow-sage">The Celebration</p>
-                            <h2 class="editorial-heading">An Evening of Romance &amp; Florals</h2>
-                            <p class="editorial-body">
-                                Join us on Valentine&rsquo;s Day as we exchange vows surrounded by soft sage greenery,
-                                blush blooms, deep burgundy velvet, and warm candlelight.
-                            </p>
-
-                            <dl class="venue-meta">
-                                <div class="venue-meta-row">
-                                    <dt>Date</dt>
-                                    <dd>Sunday, 14 February 2027</dd>
-                                </div>
-                                <div class="venue-meta-row">
-                                    <dt>Location</dt>
-                                    <dd>Trinidad &amp; Tobago <em>(Venue &amp; Maps pin to follow)</em></dd>
-                                </div>
-                                <div class="venue-meta-row">
-                                    <dt>Ceremony</dt>
-                                    <dd>3:00 PM Sharp &bull; Seating from 2:30 PM</dd>
-                                </div>
-                            </dl>
-
-                            <button id="calendarBtn" type="button" class="btn-editorial-outline">
-                                + Save Date to Calendar
-                            </button>
+                        <div class="venue-links">
+                            <button id="addCalendarBtn" type="button" class="btn-solid">+ Save the Date</button>
+                            <a href="#rsvp" class="btn-ghost">RSVP</a>
                         </div>
                     </div>
+
+                    <a href="#schedule" class="scroll-cue" aria-label="Scroll down for schedule and RSVP">
+                        <span class="scroll-cue-text">Scroll down for schedule &amp; RSVP</span>
+                        <svg class="scroll-cue-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
                 </div>
             </section>
 
-            <!-- PRINTED PROGRAMME: ORDER OF THE DAY -->
-            <section id="schedule" class="programme-section reveal">
+            <!-- "BETTER TOGETHER" QUOTE BAND -->
+            <section class="gunners-quote-band reveal" aria-label="Couple Quote">
                 <div class="wrap narrow">
+                    <div class="section-cannon-crest" aria-hidden="true">
+                        <span class="crest-line"></span>
+                        <svg class="mini-cannon" viewBox="0 0 240 170"><use href="#floral-spray"></use></svg>
+                        <span class="crest-line"></span>
+                    </div>
+                    <p class="gunners-quote">Better Together</p>
+                    <p class="gunners-sub">Rene &amp; Paul &nbsp;&bull;&nbsp; 14 Feb 2027</p>
+                </div>
+            </section>
+
+            <!-- ORDER OF THE DAY -->
+            <section id="schedule" class="schedule-section">
+                <div class="wrap narrow reveal">
                     <div class="section-head">
-                        <p class="eyebrow-burgundy">Sunday, 14 February 2027</p>
-                        <h2 class="script-heading">Order of the Day</h2>
-                        <p class="section-note">Sample timeline &mdash; tailored to your exact programme</p>
+                        <p class="eyebrow bold-date">Sunday, 14 Feb 2027</p>
+                        <h2 class="section-script">Order of the Day</h2>
                     </div>
 
-                    <ol class="programme-list">
-                        <li class="programme-row">
-                            <span class="prog-time">2:30 PM</span>
-                            <div class="prog-info">
-                                <h3>Guest Arrival</h3>
-                                <p>Welcome refreshments &amp; garden seating</p>
-                            </div>
+                    <ol class="timetable">
+                        <li class="tt-row">
+                            <span class="tt-time">2:30 PM</span>
+                            <div class="tt-body"><h3>Guest Arrival</h3><p>Welcome &amp; seating before the ceremony</p></div>
                         </li>
-                        <li class="programme-row">
-                            <span class="prog-time">3:00 PM</span>
-                            <div class="prog-info">
-                                <h3>The Ceremony</h3>
-                                <p>Exchange of vows &amp; rings</p>
-                            </div>
+                        <li class="tt-row">
+                            <span class="tt-time">3:00 PM</span>
+                            <div class="tt-body"><h3>Ceremony</h3><p>Vows &amp; ring exchange</p></div>
                         </li>
-                        <li class="programme-row">
-                            <span class="prog-time">4:00 PM</span>
-                            <div class="prog-info">
-                                <h3>Cocktail Hour &amp; Portraits</h3>
-                                <p>Champagne service &amp; family photographs</p>
-                            </div>
+                        <li class="tt-row">
+                            <span class="tt-time">4:00 PM</span>
+                            <div class="tt-body"><h3>Photos &amp; Cocktail Hour</h3><p>Portraits, champagne &amp; canapés</p></div>
                         </li>
-                        <li class="programme-row">
-                            <span class="prog-time">5:30 PM</span>
-                            <div class="prog-info">
-                                <h3>Dinner &amp; Reception</h3>
-                                <p>Grand entrance, toasts &amp; evening celebration</p>
-                            </div>
+                        <li class="tt-row">
+                            <span class="tt-time">5:30 PM</span>
+                            <div class="tt-body"><h3>Reception &amp; Dinner</h3><p>Grand entrance, toasts &amp; dinner</p></div>
+                        </li>
+                        <li class="tt-row">
+                            <span class="tt-time">7 PM &ndash; 12 AM</span>
+                            <div class="tt-body"><h3>Dancing</h3><p>Music &amp; dancing into the night</p></div>
                         </li>
                     </ol>
                 </div>
             </section>
 
-            <!-- ATTIRE & COLOUR PALETTE -->
-            <section id="attire" class="attire-section reveal">
-                <div class="wrap narrow">
-                    <div class="attire-paper">
-                        <p class="eyebrow-sage">Dress Code</p>
-                        <h2 class="script-heading">Formal Garden Elegance</h2>
-                        <p class="editorial-body centered">
-                            Guests are warmly invited to draw inspiration from our wedding palette of muted sage,
-                            soft blush, deep burgundy, and champagne gold.
-                        </p>
+            <!-- ATTIRE & GIFTS -->
+            <section id="gifts" class="details-band">
+                <div class="wrap reveal">
+                    <div class="section-cannon-crest crest-top" aria-hidden="true">
+                        <span class="crest-line"></span>
+                        <svg class="mini-cannon" viewBox="0 0 240 170"><use href="#floral-spray"></use></svg>
+                        <svg class="mini-cannon cannon-mirror" viewBox="0 0 240 170"><use href="#floral-spray"></use></svg>
+                        <span class="crest-line"></span>
+                    </div>
 
-                        <div class="palette-swatches"
-                            aria-label="Wedding color palette: Sage, Blush, Burgundy, Deep Wine, and Champagne Gold">
-                            <div class="swatch-item">
-                                <span class="swatch-circle swatch-sage"></span>
-                                <span>Sage</span>
+                    <div class="details-columns">
+                        <div class="detail-col">
+                            <p class="eyebrow">Dress Code</p>
+                            <h2 class="editorial-h2">Formal Garden Elegance</h2>
+                            <p class="detail-copy">
+                                Evening gowns and tailored suits are warmly welcomed. We&rsquo;d love to see you
+                                in shades inspired by our palette.
+                            </p>
+                            <div class="palette-row" aria-label="Sage, blush, burgundy, deep wine and gold">
+                                <span class="dot dot-sage" title="Sage"></span>
+                                <span class="dot dot-blush" title="Blush"></span>
+                                <span class="dot dot-burgundy" title="Burgundy"></span>
+                                <span class="dot dot-wine" title="Deep Wine"></span>
+                                <span class="dot dot-gold" title="Champagne Gold"></span>
                             </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle swatch-blush"></span>
-                                <span>Blush</span>
-                            </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle swatch-burgundy"></span>
-                                <span>Burgundy</span>
-                            </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle swatch-wine"></span>
-                                <span>Deep Wine</span>
-                            </div>
-                            <div class="swatch-item">
-                                <span class="swatch-circle swatch-gold"></span>
-                                <span>Gold</span>
+                        </div>
+
+                        <div class="detail-col">
+                            <p class="eyebrow">Gifts</p>
+                            <h2 class="editorial-h2">With Love &amp; Gratitude</h2>
+                            <p class="detail-copy">
+                                Your presence is the greatest gift. For guests who wish to give a monetary blessing,
+                                banking details will appear below with one-tap copy.
+                            </p>
+                            <div class="bank-list">
+                                <div class="bank-item">
+                                    <div class="bank-text"><span class="bank-lbl">Bank</span><span id="bankName" class="bank-val">To be provided</span></div>
+                                    <button type="button" class="field-copy-btn" data-copy-target="bankName" aria-label="Copy Bank Name">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg><span class="copy-label">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="bank-item">
+                                    <div class="bank-text"><span class="bank-lbl">Account Name</span><span id="accountName" class="bank-val">To be provided</span></div>
+                                    <button type="button" class="field-copy-btn" data-copy-target="accountName" aria-label="Copy Account Name">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg><span class="copy-label">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="bank-item">
+                                    <div class="bank-text"><span class="bank-lbl">Account Number</span><span id="accountNumber" class="bank-val">To be provided</span></div>
+                                    <button type="button" class="field-copy-btn" data-copy-target="accountNumber" aria-label="Copy Account Number">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg><span class="copy-label">Copy</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <a href="#rsvp" class="scroll-cue" aria-label="Scroll down to RSVP">
+                        <span class="scroll-cue-text">Scroll down to RSVP</span>
+                        <svg class="scroll-cue-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
                 </div>
             </section>
 
-            <!-- RSVP STATIONERY SECTION -->
-            <section id="rsvp" class="rsvp-section reveal">
-                <div class="wrap narrow">
+            <!-- WHATSAPP RSVP -->
+            <section id="rsvp" class="rsvp-section">
+                <div class="wrap narrow reveal">
                     <div class="section-head">
-                        <p class="eyebrow-gold">Kindly Reply</p>
-                        <h2 class="script-heading light">RSVP</h2>
-                        <p class="section-note light">Confirm your attendance in one tap directly via WhatsApp</p>
+                        <div class="section-cannon-crest" aria-hidden="true">
+                            <span class="crest-line"></span>
+                            <svg class="mini-cannon" viewBox="0 0 240 170"><use href="#floral-spray"></use></svg>
+                            <span class="crest-line"></span>
+                        </div>
+                        <p class="eyebrow">Please Reply</p>
+                        <h2 class="section-script">Kindly RSVP</h2>
                     </div>
 
-                    <form id="rsvpForm" class="rsvp-card">
-                        <div class="form-row">
-                            <label for="guestName">Full Name(s)</label>
-                            <input id="guestName" type="text" placeholder="e.g. Sarah &amp; Mark Ali" required>
-                        </div>
+                    <form id="rsvpForm" class="rsvp-form" name="rene-paul-rsvp" method="POST" data-netlify="true"
+                        netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="rene-paul-rsvp">
+                        <p class="hidden-field"><label>Do not fill: <input name="bot-field"></label></p>
 
-                        <div class="form-two">
-                            <div class="form-row">
-                                <label for="attendance">Response</label>
-                                <select id="attendance">
-                                    <option value="Joyfully Accepts">Joyfully Accepts</option>
-                                    <option value="Regretfully Declines">Regretfully Declines</option>
-                                </select>
-                            </div>
-                            <div class="form-row">
-                                <label for="guestCount">Number of Guests</label>
-                                <select id="guestCount">
-                                    <option value="1">1 Guest</option>
-                                    <option value="2" selected>2 Guests</option>
-                                    <option value="3">3 Guests</option>
-                                    <option value="4">4 Guests</option>
-                                </select>
+                        <div class="field-group">
+                            <label>Send RSVP To *</label>
+                            <div class="seg-grid">
+                                <label class="seg-btn">
+                                    <input type="radio" name="rsvp-side" value="Bride's Side (Rene)" data-wa="18683256906" checked>
+                                    <span>Bride&rsquo;s Side &middot; Rene</span>
+                                </label>
+                                <label class="seg-btn">
+                                    <input type="radio" name="rsvp-side" value="Groom's Side (Paul)" data-wa="18683256906">
+                                    <span>Groom&rsquo;s Side &middot; Paul</span>
+                                </label>
                             </div>
                         </div>
 
-                        <div class="form-row">
-                            <label for="guestNote">Well Wishes for Rene &amp; Paul</label>
-                            <textarea id="guestNote" rows="3" placeholder="Leave a warm note for the couple..."></textarea>
+                        <div class="field-group">
+                            <label for="guestName">Full Name(s) *</label>
+                            <input id="guestName" type="text" name="guest-name" placeholder="e.g. John &amp; Jane Doe" required>
                         </div>
 
-                        <button type="submit" class="btn-gold full-btn">Send RSVP via WhatsApp</button>
-                        <p id="rsvpFeedback" class="rsvp-feedback" aria-live="polite"></p>
+                        <div class="field-group">
+                            <label>Attendance *</label>
+                            <div class="seg-grid">
+                                <label class="seg-btn">
+                                    <input type="radio" name="attendance" value="Joyfully Accepts" checked>
+                                    <span>Joyfully Accepts</span>
+                                </label>
+                                <label class="seg-btn">
+                                    <input type="radio" name="attendance" value="Regretfully Declines">
+                                    <span>Regretfully Declines</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="guestCount">Guests Attending *</label>
+                            <select id="guestCount" name="guest-count">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="guestPhone">Phone / WhatsApp *</label>
+                            <input id="guestPhone" type="tel" name="phone" placeholder="(868) 000-0000" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="wishes">Message</label>
+                            <textarea id="wishes" name="message" rows="2" placeholder="Leave a note for Rene &amp; Paul..."></textarea>
+                        </div>
+
+                        <button id="rsvpSubmitBtn" type="submit" class="btn-solid btn-block">Send RSVP via WhatsApp</button>
                     </form>
+
+                    <div id="rsvpConfirmation" class="rsvp-confirmation" aria-live="polite">
+                        <h3>Thank You!</h3>
+                        <p id="rsvpConfirmMsg">Your RSVP message is ready on WhatsApp. Tap below if it didn&rsquo;t open automatically.</p>
+                        <a id="rsvpWaFallback" href="https://wa.me/18683256906" target="_blank" rel="noopener"
+                            class="btn-solid" style="margin-top: 1.25rem;">Open WhatsApp to Send</a>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <footer class="invite-footer">
-            <p class="footer-couple">Rene &amp; Paul &bull; 14 February 2027</p>
-            <p class="footer-credit">Mock Preview crafted by <a href="https://caribbeancodestudios.com/events"
-                    target="_blank" rel="noopener">CaribbeanCodeStudios</a></p>
+        <footer class="site-footer">
+            <div class="wrap">
+                <img src="wax-seal.png" alt="" class="footer-seal" width="947" height="973">
+                <p class="footer-names">Rene &amp; Paul</p>
+                <p class="footer-date">14 &middot; 02 &middot; 2027</p>
+                <p class="footer-credit">
+                    Wanting your own wedding or party digital invite? Check us out at
+                    <a href="https://caribbeancodestudios.com/events" target="_blank" rel="noopener">CaribbeanCodeStudios.com</a>
+                </p>
+            </div>
         </footer>
     </div>
 

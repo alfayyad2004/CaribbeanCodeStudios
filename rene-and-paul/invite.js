@@ -1,72 +1,559 @@
-(() => {
+/* =====================================================================
+   Rene & Paul — Bespoke Luxury Wedding Suite
+   Ambient Gold-Leaf Canvas, Envelope Ceremony, Music, Per-Field Copy & RSVP
+   ===================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
     const envelopeOverlay = document.getElementById('envelopeOverlay');
-    const envelopeBox = document.getElementById('envelopeBox');
+    const envelopeStage = document.getElementById('envelopeStage');
     const openInviteBtn = document.getElementById('openInviteBtn');
-    const inviteShell = document.getElementById('inviteShell');
+    const bgAudio = document.getElementById('weddingAudio');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicState = document.getElementById('musicState');
 
-    const openInvitation = () => {
-        if (!envelopeOverlay || !envelopeBox || !inviteShell) return;
-        envelopeBox.classList.add('is-unsealed');
-        setTimeout(() => {
-            envelopeOverlay.classList.add('is-opening');
-            setTimeout(() => {
-                envelopeOverlay.style.display = 'none';
-                inviteShell.classList.remove('is-hidden');
-                revealVisible();
-            }, 620);
-        }, 550);
-    };
+    let isEnvelopeOpened = false;
+    let isPlaying = false;
+    let audioUnavailable = false;
 
-    if (envelopeBox) {
-        envelopeBox.addEventListener('click', openInvitation);
-        envelopeBox.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openInvitation();
+    /* -----------------------------------------------------------------
+       1. Ambient Champagne-Gold Leaf & Rose Bokeh Canvas Particles
+       ----------------------------------------------------------------- */
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function createGoldDustAnimation(canvasEl, options) {
+        if (!canvasEl || prefersReducedMotion) return { stop: () => {} };
+        const ctx = canvasEl.getContext('2d');
+        if (!ctx) return { stop: () => {} };
+
+        let width = 0;
+        let height = 0;
+        let rafId = null;
+        let stopped = false;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = canvasEl.clientWidth || window.innerWidth;
+            height = canvasEl.clientHeight || window.innerHeight;
+            canvasEl.width = Math.floor(width * dpr);
+            canvasEl.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = Array.from({ length: options.count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: options.minSize + Math.random() * (options.maxSize - options.minSize),
+            speedY: -(options.minSpeed + Math.random() * options.maxSpeed),
+            driftAmp: 0.25 + Math.random() * 0.65,
+            driftFreq: 0.004 + Math.random() * 0.008,
+            phase: Math.random() * Math.PI * 2,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.014,
+            baseAlpha: options.minAlpha + Math.random() * (options.maxAlpha - options.minAlpha),
+            isLeaf: Math.random() > 0.45,
+            tint: Math.random() > 0.78 ? options.secondaryColor : options.primaryColor
+        }));
+
+        const bursts = [];
+        const flashes = [];
+
+        function spawnCannonBurst(originX, originY, angleBase) {
+            const palette = ['#E5C3CC', '#F4DCE2', '#6E1F31', '#A3374F', '#8C9772', '#E6CB81', '#FFFDF9'];
+
+            // Muzzle flash + expanding gold shockwave ring
+            flashes.push({
+                x: originX,
+                y: originY,
+                radius: 8,
+                maxRadius: 68,
+                alpha: 0.95
+            });
+
+            // Soft ivory-gold smoke puffs
+            for (let s = 0; s < 8; s += 1) {
+                const sAngle = angleBase + (Math.random() - 0.5) * 0.7;
+                const sSpeed = 1.1 + Math.random() * 2.2;
+                bursts.push({
+                    isSmoke: true,
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(sAngle) * sSpeed,
+                    vy: Math.sin(sAngle) * sSpeed - 0.6,
+                    gravity: -0.015,
+                    size: 10 + Math.random() * 14,
+                    rotation: 0,
+                    rotSpeed: 0,
+                    alpha: 0.2,
+                    decay: 0.008,
+                    tint: '#F6E4E9'
+                });
+            }
+
+            // Gold-leaf & crimson confetti shower
+            for (let i = 0; i < 46; i += 1) {
+                const spread = (Math.random() - 0.5) * 0.95;
+                const angle = angleBase + spread;
+                const speed = 4.2 + Math.random() * 6.8;
+                bursts.push({
+                    isSmoke: false,
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.6,
+                    gravity: 0.11 + Math.random() * 0.05,
+                    size: 2.5 + Math.random() * 4.2,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.2,
+                    alpha: 1,
+                    decay: 0.009 + Math.random() * 0.007,
+                    tint: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        let tick = 0;
+
+        function render() {
+            if (stopped) return;
+            tick += 1;
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i += 1) {
+                const p = particles[i];
+                p.y += p.speedY;
+                p.x += Math.sin(tick * p.driftFreq + p.phase) * p.driftAmp;
+                p.rotation += p.rotSpeed;
+
+                if (p.y < -20) {
+                    p.y = height + 20;
+                    p.x = Math.random() * width;
+                }
+                if (p.x < -20) p.x = width + 20;
+                if (p.x > width + 20) p.x = -20;
+
+                const twinkle = 0.65 + 0.35 * Math.sin(tick * 0.02 + p.phase);
+                const alpha = p.baseAlpha * twinkle;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = p.tint;
+
+                if (p.isLeaf) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size * 1.4);
+                    ctx.lineTo(p.size * 0.75, 0);
+                    ctx.lineTo(0, p.size * 1.4);
+                    ctx.lineTo(-p.size * 0.75, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            // Celebratory cannon muzzle flashes & shockwave rings
+            for (let f = flashes.length - 1; f >= 0; f -= 1) {
+                const fl = flashes[f];
+                fl.radius += (fl.maxRadius - fl.radius) * 0.18;
+                fl.alpha -= 0.045;
+
+                if (fl.alpha <= 0) {
+                    flashes.splice(f, 1);
+                    continue;
+                }
+
+                ctx.save();
+                const grad = ctx.createRadialGradient(fl.x, fl.y, 2, fl.x, fl.y, fl.radius);
+                grad.addColorStop(0, `rgba(255, 248, 220, ${fl.alpha})`);
+                grad.addColorStop(0.45, `rgba(217, 185, 114, ${fl.alpha * 0.55})`);
+                grad.addColorStop(1, 'rgba(217, 185, 114, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(fl.x, fl.y, fl.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = `rgba(241, 227, 190, ${fl.alpha * 0.7})`;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(fl.x, fl.y, fl.radius * 0.85, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Celebratory cannon smoke & gold-leaf confetti bursts
+            for (let j = bursts.length - 1; j >= 0; j -= 1) {
+                const b = bursts[j];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += b.gravity;
+                b.vx *= b.isSmoke ? 0.96 : 0.985;
+                b.rotation += b.rotSpeed;
+                b.alpha -= b.decay;
+
+                if (b.alpha <= 0) {
+                    bursts.splice(j, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                ctx.globalAlpha = Math.max(0, b.alpha);
+                ctx.fillStyle = b.tint;
+                if (b.isSmoke) {
+                    b.size += 0.35;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, b.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.rotate(b.rotation);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, b.size * 1.35, b.size * 0.7, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            rafId = window.requestAnimationFrame(render);
+        }
+
+        render();
+
+        return {
+            fireHeroCannons(leftRect, rightRect) {
+                if (leftRect) {
+                    spawnCannonBurst(
+                        leftRect.left + leftRect.width * 0.5,
+                        leftRect.top + leftRect.height * 0.55,
+                        -Math.PI * 0.36
+                    );
+                }
+                if (rightRect) {
+                    spawnCannonBurst(
+                        rightRect.left + rightRect.width * 0.5,
+                        rightRect.top + rightRect.height * 0.55,
+                        -Math.PI * 0.64
+                    );
+                }
+            },
+            stop() {
+                stopped = true;
+                if (rafId) window.cancelAnimationFrame(rafId);
+                window.removeEventListener('resize', resize);
+            }
+        };
+    }
+
+    const envelopeDust = createGoldDustAnimation(document.getElementById('envelopeCanvas'), {
+        count: 42,
+        minSize: 1.4,
+        maxSize: 3.4,
+        minSpeed: 0.14,
+        maxSpeed: 0.36,
+        minAlpha: 0.18,
+        maxAlpha: 0.58,
+        primaryColor: '#E5C67E',
+        secondaryColor: '#F7E7BE'
+    });
+
+    const ambientDust = createGoldDustAnimation(document.getElementById('ambientCanvas'), {
+        count: 34,
+        minSize: 1.5,
+        maxSize: 3.6,
+        minSpeed: 0.1,
+        maxSpeed: 0.28,
+        minAlpha: 0.12,
+        maxAlpha: 0.34,
+        primaryColor: '#C59B43',
+        secondaryColor: '#C98A99'
+    });
+
+    /* -----------------------------------------------------------------
+       2. Audio Playback & Smooth Fade-In
+       ----------------------------------------------------------------- */
+    if (bgAudio) {
+        bgAudio.addEventListener('error', () => {
+            audioUnavailable = true;
+            updateMusicUI(false);
+        });
+    }
+
+    function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (!musicToggle || !musicState) return;
+
+        if (playing) {
+            musicToggle.classList.add('is-playing');
+            musicState.textContent = 'Playing · Tap to pause';
+        } else {
+            musicToggle.classList.remove('is-playing');
+            musicState.textContent = audioUnavailable
+                ? 'Music unavailable'
+                : 'Paused · Tap to play';
+        }
+    }
+
+    function fadeInAudio(audioEl, targetVolume = 0.62, durationMs = 1800) {
+        audioEl.volume = 0.04;
+        const steps = 24;
+        const stepTime = durationMs / steps;
+        const stepVol = (targetVolume - 0.04) / steps;
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += 1;
+            const next = Math.min(targetVolume, audioEl.volume + stepVol);
+            audioEl.volume = next;
+            if (current >= steps || next >= targetVolume) {
+                clearInterval(timer);
+            }
+        }, stepTime);
+    }
+
+    function startWeddingSong() {
+        if (!bgAudio || audioUnavailable) return;
+
+        const playPromise = bgAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+                .then(() => {
+                    fadeInAudio(bgAudio, 0.62, 1800);
+                    updateMusicUI(true);
+                })
+                .catch(() => {
+                    updateMusicUI(false);
+                });
+        }
+    }
+
+    if (musicToggle && bgAudio) {
+        musicToggle.addEventListener('click', () => {
+            if (audioUnavailable) return;
+            if (isPlaying) {
+                bgAudio.pause();
+                updateMusicUI(false);
+            } else {
+                startWeddingSong();
             }
         });
     }
 
-    if (openInviteBtn) {
-        openInviteBtn.addEventListener('click', openInvitation);
+    /* -----------------------------------------------------------------
+       3. Virtual Envelope Opening Ceremony + Cannon BOOM Salute
+       ----------------------------------------------------------------- */
+    function playCannonBoomSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+            // Soft romantic bell chime (C6, E6, G6 arpeggio)
+            [1046.5, 1318.5, 1568].forEach((freq, i) => {
+                const t = now + i * 0.11;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + 1.5);
+            });
+        } catch (e) {
+            // Ignore if blocked
+        }
     }
 
-    // Countdown to Feb 14, 2027 15:00 AST (UTC-4)
-    const targetTime = new Date('2027-02-14T15:00:00-04:00').getTime();
-    const updateCountdown = () => {
-        const now = Date.now();
-        const diff = Math.max(0, targetTime - now);
+    const heroCannons = document.getElementById('heroCannons');
+    const heroCannonLeft = document.getElementById('heroCannonLeft');
+    const heroCannonRight = document.getElementById('heroCannonRight');
+    const inviteCardEl = document.querySelector('.invite-card');
+
+    function triggerCannonBoom() {
+        if (heroCannons) {
+            heroCannons.classList.remove('is-firing');
+            void heroCannons.offsetWidth;
+            heroCannons.classList.add('is-firing');
+        }
+        if (inviteCardEl) {
+            inviteCardEl.classList.remove('is-booming');
+            void inviteCardEl.offsetWidth;
+            inviteCardEl.classList.add('is-booming');
+        }
+        playCannonBoomSound();
+        if (heroCannonLeft && heroCannonRight && typeof ambientDust.fireHeroCannons === 'function') {
+            ambientDust.fireHeroCannons(
+                heroCannonLeft.getBoundingClientRect(),
+                heroCannonRight.getBoundingClientRect()
+            );
+        }
+    }
+
+    if (heroCannonLeft) {
+        heroCannonLeft.addEventListener('click', triggerCannonBoom);
+    }
+    if (heroCannonRight) {
+        heroCannonRight.addEventListener('click', triggerCannonBoom);
+    }
+
+    function openEnvelope() {
+        if (isEnvelopeOpened) return;
+        isEnvelopeOpened = true;
+
+        startWeddingSong();
+
+        if (envelopeStage) {
+            envelopeStage.classList.add('is-opening');
+        }
+
+        setTimeout(() => {
+            if (envelopeOverlay) {
+                envelopeOverlay.classList.add('is-hidden');
+            }
+            body.classList.remove('envelope-locked');
+
+            if (musicToggle) {
+                musicToggle.classList.add('is-visible');
+            }
+
+            // Fire the twin gold cannons on the main invitation card as it reveals!
+            setTimeout(triggerCannonBoom, 320);
+
+            setTimeout(() => {
+                envelopeDust.stop();
+            }, 1200);
+        }, 1250);
+    }
+
+    if (envelopeStage) {
+        envelopeStage.addEventListener('click', openEnvelope);
+        envelopeStage.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+    }
+    if (openInviteBtn) openInviteBtn.addEventListener('click', openEnvelope);
+
+    /* -----------------------------------------------------------------
+       4. Live Countdown to Sunday, 14 Feb 2027, 2:30 PM AST
+       ----------------------------------------------------------------- */
+    const weddingTimestamp = new Date('2027-02-14T14:30:00-04:00').getTime();
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+    const cdHeading = document.getElementById('cdHeading');
+
+    function padTwo(val) {
+        return String(val).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+        const diff = weddingTimestamp - Date.now();
+        if (diff <= 0) {
+            if (cdDays) cdDays.textContent = '00';
+            if (cdHours) cdHours.textContent = '00';
+            if (cdMins) cdMins.textContent = '00';
+            if (cdSecs) cdSecs.textContent = '00';
+            if (cdHeading) cdHeading.textContent = 'Today We Celebrate Forever';
+            return;
+        }
+
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const mins = Math.floor((diff / (1000 * 60)) % 60);
         const secs = Math.floor((diff / 1000) % 60);
 
-        const elD = document.getElementById('cdDays');
-        const elH = document.getElementById('cdHours');
-        const elM = document.getElementById('cdMins');
-        const elS = document.getElementById('cdSecs');
-        if (elD) elD.textContent = String(days);
-        if (elH) elH.textContent = String(hours).padStart(2, '0');
-        if (elM) elM.textContent = String(mins).padStart(2, '0');
-        if (elS) elS.textContent = String(secs).padStart(2, '0');
-    };
+        if (cdDays) cdDays.textContent = String(days);
+        if (cdHours) cdHours.textContent = padTwo(hours);
+        if (cdMins) cdMins.textContent = padTwo(mins);
+        if (cdSecs) cdSecs.textContent = padTwo(secs);
+    }
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Save Date (.ics download)
-    const calendarBtn = document.getElementById('calendarBtn');
-    if (calendarBtn) {
-        calendarBtn.addEventListener('click', () => {
+    /* -----------------------------------------------------------------
+       5. Per-Field One-Tap Copy for Banking Details
+       ----------------------------------------------------------------- */
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                resolve();
+            } catch (err) {
+                reject(err);
+            } finally {
+                document.body.removeChild(temp);
+            }
+        });
+    }
+
+    const copyButtons = document.querySelectorAll('.field-copy-btn[data-copy-target]');
+    copyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-copy-target');
+            const targetEl = targetId ? document.getElementById(targetId) : null;
+            if (!targetEl) return;
+
+            const valueToCopy = targetEl.textContent.trim();
+            const labelSpan = btn.querySelector('.copy-label');
+
+            copyTextToClipboard(valueToCopy).then(() => {
+                btn.classList.add('is-copied');
+                if (labelSpan) labelSpan.textContent = 'Copied';
+
+                setTimeout(() => {
+                    btn.classList.remove('is-copied');
+                    if (labelSpan) labelSpan.textContent = 'Copy';
+                }, 2000);
+            });
+        });
+    });
+
+    /* -----------------------------------------------------------------
+       6. Save to Calendar (.ics download)
+       ----------------------------------------------------------------- */
+    const addCalendarBtn = document.getElementById('addCalendarBtn');
+    if (addCalendarBtn) {
+        addCalendarBtn.addEventListener('click', () => {
             const ics = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//CaribbeanCodeStudios//ReneAndPaul//EN',
+                'PRODID:-//CaribbeanCodeStudios//Rene & Paul Wedding//EN',
                 'BEGIN:VEVENT',
-                'DTSTART:20270214T190000Z',
-                'DTEND:20270215T040000Z',
-                'SUMMARY:Rene & Paul Wedding Celebration',
-                'LOCATION:Trinidad & Tobago',
-                'DESCRIPTION:Wedding Ceremony & Reception of Rene & Paul',
+                'UID:rene-paul-wedding-20270214@caribbeancodestudios.com',
+                'DTSTAMP:20261230T000000Z',
+                'DTSTART:20270214T183000Z',
+                'DTEND:20270215T030000Z',
+                'SUMMARY:Wedding of Rene & Paul',
+                'LOCATION:Trinidad & Tobago (venue to be announced)',
+                'DESCRIPTION:2:30 PM Guest Arrival | 3:00 PM Ceremony | 4:00 PM Photos & Cocktails | 5:30 PM Reception & Dinner | 7:00 PM - 12:00 AM Dancing. Dress Code: Formal Garden Elegance.',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
@@ -83,75 +570,120 @@
         });
     }
 
-    // Mock WhatsApp RSVP handler
+    /* -----------------------------------------------------------------
+       7. Interactive RSVP Form (WhatsApp Routing by Side + Netlify Backup)
+       ----------------------------------------------------------------- */
     const rsvpForm = document.getElementById('rsvpForm');
-    const rsvpFeedback = document.getElementById('rsvpFeedback');
+    const rsvpConfirmation = document.getElementById('rsvpConfirmation');
+    const rsvpConfirmMsg = document.getElementById('rsvpConfirmMsg');
+    const rsvpWaFallback = document.getElementById('rsvpWaFallback');
+    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+
+    function buildWhatsAppUrl(data, waNumber) {
+        const guestName = (data.get('guest-name') || '').toString().trim();
+        const side = (data.get('rsvp-side') || '').toString().trim();
+        const attendance = (data.get('attendance') || '').toString().trim();
+        const phone = (data.get('phone') || '').toString().trim();
+        const wishes = (data.get('message') || '').toString().trim();
+
+        const lines = [
+            '*Wedding RSVP: Rene & Paul (14 Feb 2027)*',
+            '',
+            `*Guest:* ${guestName}`,
+            `*Side:* ${side}`,
+            `*Response:* ${attendance}`
+        ];
+
+        const guests = (data.get('guest-count') || '').toString().trim();
+        if (guests && attendance !== 'Regretfully Declines') lines.push(`*Guests:* ${guests}`);
+        if (phone) lines.push(`*Contact:* ${phone}`);
+        if (wishes) lines.push(`*Message:* ${wishes}`);
+
+        return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
     if (rsvpForm) {
         rsvpForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('guestName')?.value.trim() || 'Guest';
-            const status = document.getElementById('attendance')?.value || 'Joyfully Accepts';
-            const count = document.getElementById('guestCount')?.value || '1';
-            const note = document.getElementById('guestNote')?.value.trim();
 
-            let msg = `Hi! RSVP for Rene & Paul's Wedding (14 Feb 2027):\nName: ${name}\nResponse: ${status}\nGuests: ${count}`;
-            if (note) msg += `\nNote: ${note}`;
+            const data = new FormData(rsvpForm);
+            const guestName = (data.get('guest-name') || '').toString().trim();
+            const attendance = (data.get('attendance') || '').toString();
+            const selectedSideInput = document.querySelector('input[name="rsvp-side"]:checked');
+            const waNumber = (selectedSideInput && selectedSideInput.getAttribute('data-wa')) || '18683256906';
+            const sideLabel = (data.get('rsvp-side') || "the couple's side").toString();
 
-            if (rsvpFeedback) {
-                rsvpFeedback.textContent = 'Preview ready — in the live invite, this opens WhatsApp directly to your chosen number(s).';
+            const waUrl = buildWhatsAppUrl(data, waNumber);
+
+            if (rsvpSubmitBtn) {
+                rsvpSubmitBtn.disabled = true;
+                rsvpSubmitBtn.textContent = 'Opening WhatsApp...';
             }
-            window.open(`https://wa.me/18683256906?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+
+            // Open WhatsApp immediately within user gesture so mobile browsers don't block it
+            window.open(waUrl, '_blank', 'noopener');
+
+            // Background Netlify Forms backup submission
+            const encoded = new URLSearchParams();
+            data.forEach((val, key) => encoded.append(key, val.toString()));
+            fetch('/rene-and-paul/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: encoded.toString()
+            }).catch(() => {});
+
+            showConfirmation(guestName, attendance, sideLabel, waUrl);
         });
     }
 
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealVisible = () => {
-        const trigger = window.innerHeight * 0.9;
-        revealEls.forEach((el) => {
-            if (el.getBoundingClientRect().top < trigger) {
-                el.classList.add('is-visible');
-            }
-        });
-    };
-    window.addEventListener('scroll', revealVisible, { passive: true });
-
-    // Subtle floating gold & blush ambient dust
-    const canvas = document.getElementById('ambientCanvas');
-    if (canvas && canvas.getContext) {
-        const ctx = canvas.getContext('2d');
-        const particles = Array.from({ length: 28 }, () => ({
-            x: Math.random(),
-            y: Math.random(),
-            r: 1.2 + Math.random() * 2.2,
-            vy: 0.00025 + Math.random() * 0.00045,
-            vx: (Math.random() - 0.5) * 0.0002,
-            alpha: 0.15 + Math.random() * 0.35
-        }));
-
-        const resize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-        resize();
-        window.addEventListener('resize', resize);
-
-        const tick = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p) => {
-                p.y -= p.vy;
-                p.x += p.vx;
-                if (p.y < -0.02) p.y = 1.02;
-                if (p.x < -0.02) p.x = 1.02;
-                if (p.x > 1.02) p.x = -0.02;
-
-                ctx.beginPath();
-                ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(237, 210, 132, ${p.alpha})`;
-                ctx.fill();
-            });
-            requestAnimationFrame(tick);
-        };
-        tick();
+    function showConfirmation(name, attendance, sideLabel, waUrl) {
+        if (rsvpForm) rsvpForm.classList.add('hidden-field');
+        if (rsvpWaFallback && waUrl) {
+            rsvpWaFallback.href = waUrl;
+        }
+        if (rsvpConfirmMsg) {
+            rsvpConfirmMsg.textContent =
+                attendance === 'Regretfully Declines'
+                    ? `Thank you for letting us know, ${name || 'dear friend'}. Your RSVP message for ${sideLabel} is ready on WhatsApp — tap below if it didn't open automatically.`
+                    : `Thank you, ${name || 'dear guest'}! Your RSVP message for ${sideLabel} is ready on WhatsApp — tap below if it didn't open automatically.`;
+        }
+        if (rsvpConfirmation) rsvpConfirmation.classList.add('is-visible');
     }
-})();
+
+    /* -----------------------------------------------------------------
+       8. Subtle Editorial Scroll Reveal
+       ----------------------------------------------------------------- */
+    const revealNodes = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        revealNodes.forEach((node) => observer.observe(node));
+    } else {
+        revealNodes.forEach((node) => node.classList.add('is-visible'));
+    }
+
+    /* -----------------------------------------------------------------
+       9. Gold Scroll Progress Hairline
+       ----------------------------------------------------------------- */
+    const progressEl = document.getElementById('scrollProgress');
+    if (progressEl) {
+        const updateProgress = () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight =
+                document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            progressEl.style.width = `${pct}%`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+    }
+});
