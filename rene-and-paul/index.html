@@ -60,6 +60,10 @@
     <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true"
         aria-label="Open Wedding Invitation">
         <canvas id="envelopeCanvas" class="envelope-canvas" aria-hidden="true"></canvas>
+        <svg class="corner-mark env-corner tl" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+        <svg class="corner-mark env-corner tr" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+        <svg class="corner-mark env-corner bl" aria-hidden="true"><use href="#corner-filigree"></use></svg>
+        <svg class="corner-mark env-corner br" aria-hidden="true"><use href="#corner-filigree"></use></svg>
 
         <div class="envelope-header">
             <p class="envelope-kicker">You Are Invited</p>
@@ -69,6 +73,7 @@
 
         <div id="envelopeStage" class="envelope-stage" role="button" tabindex="0"
             aria-label="Tap to break the gold wax seal and open Rene and Paul's invitation">
+            <div class="env-ribbon" aria-hidden="true"></div>
             <div class="envelope-shell">
                 <div class="envelope-liner" aria-hidden="true"></div>
                 <div class="envelope-card">

@@ -1679,6 +1679,41 @@ body.envelope-locked {
     transform: rotate(155deg) scale(1.03);
 }
 
+/* ---- Outer Gold Corner Filigrees & Blush Silk Ribbon Sash ---- */
+.env-corner {
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    opacity: 0.65;
+}
+
+.env-corner.tl { top: 22px; left: 22px; }
+.env-corner.tr { top: 22px; right: 22px; }
+.env-corner.bl { bottom: 22px; left: 22px; }
+.env-corner.br { bottom: 22px; right: 22px; }
+
+.env-ribbon {
+    position: absolute;
+    top: 56%;
+    left: -18%;
+    right: -18%;
+    height: 38px;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: linear-gradient(180deg, #F7E1E6 0%, #E5C3CC 48%, #CFA4B0 100%);
+    border-top: 1px solid rgba(247, 233, 196, 0.75);
+    border-bottom: 1px solid rgba(194, 154, 67, 0.65);
+    box-shadow: 0 10px 24px rgba(10, 2, 5, 0.42);
+    clip-path: polygon(0 0, 100% 0, 96.5% 50%, 100% 100%, 0 100%, 3.5% 50%);
+    transition: transform 0.7s var(--ease), opacity 0.55s ease;
+    pointer-events: none;
+}
+
+.envelope-stage.is-opening .env-ribbon {
+    transform: translateY(-50%) scaleX(1.08);
+    opacity: 0;
+}
+
 /* ---- Sage Silk Envelope ---- */
 .envelope-shell {
     z-index: 3;
