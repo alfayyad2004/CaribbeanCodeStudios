@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rene &amp; Paul | Wedding Invitation — 14 Feb 2027</title>
+    <meta name="description"
+        content="You are warmly invited to celebrate the wedding of Rene & Paul on Sunday, 14 February 2027 in Trinidad & Tobago.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rene & Paul Wedding">
+    <meta property="og:title" content="Rene & Paul | Wedding Invitation — 14 Feb 2027">
+    <meta property="og:description"
+        content="Tap to open your digital wedding invitation for Rene & Paul — Sunday, 14 February 2027.">
+    <meta property="og:image" content="https://caribbeancodestudios.com/caribbean-code-studios-trinidad-web-design.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="invite.css">
+</head>
+
+<body>
+    <!-- Ambient Botanical Particles Canvas -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- =========================================================
+         1. ENVELOPE GATE (SAGE, BLUSH, BURGUNDY & GOLD WAX SEAL)
+         ========================================================= -->
+    <section id="envelopeOverlay" class="envelope-overlay" aria-label="Wedding Invitation Envelope">
+        <div class="envelope-stage">
+            <p class="envelope-prelude">You Are Cordially Invited</p>
+            <h2 class="envelope-couple-heading">Rene &amp; Paul</h2>
+            <p class="envelope-date-line">14 &bull; 02 &bull; 2027</p>
+
+            <div id="envelopeBox" class="envelope-box" role="button" tabindex="0"
+                aria-label="Tap to open wedding invitation for Rene and Paul">
+                <!-- Inner Invitation Card Peeking Out -->
+                <div class="envelope-inner-card">
+                    <span class="inner-card-top">Save the Date</span>
+                    <span class="inner-card-names">Rene &amp; Paul</span>
+                    <span class="inner-card-date">Sunday, 14 Feb 2027</span>
+                </div>
+
+                <!-- Envelope Flaps -->
+                <div class="envelope-flap-left"></div>
+                <div class="envelope-flap-right"></div>
+                <div class="envelope-flap-bottom"></div>
+                <div class="envelope-flap-top"></div>
+
+                <!-- Custom 3D Gold Wax Seal (14/02 | RP | 20/27 | RENE & PAUL) -->
+                <div class="wax-seal-wrap" aria-hidden="true">
+                    <svg class="wax-seal-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="waxGoldOuter" cx="35%" cy="28%" r="72%">
+                                <stop offset="0%" stop-color="#f8e39a" />
+                                <stop offset="30%" stop-color="#dfb758" />
+                                <stop offset="68%" stop-color="#b98a2b" />
+                                <stop offset="100%" stop-color="#7c5613" />
+                            </radialGradient>
+                            <radialGradient id="waxGoldInner" cx="40%" cy="32%" r="65%">
+                                <stop offset="0%" stop-color="#f2d57c" />
+                                <stop offset="55%" stop-color="#cca03c" />
+                                <stop offset="100%" stop-color="#9e721e" />
+                            </radialGradient>
+                            <linearGradient id="sealRimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.85" />
+                                <stop offset="50%" stop-color="#d4a745" stop-opacity="0.2" />
+                                <stop offset="100%" stop-color="#5e3e08" stop-opacity="0.7" />
+                            </linearGradient>
+                            <filter id="sealShadow" x="-15%" y="-15%" width="130%" height="130%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1a090d" flood-opacity="0.55" />
+                            </filter>
+                        </defs>
+
+                        <!-- Organic Molten Wax Outer Blob -->
+                        <path filter="url(#sealShadow)" fill="url(#waxGoldOuter)"
+                            d="M110,12 C132,10 148,20 165,28 C184,37 198,53 203,75 C208,95 206,115 201,134 C196,156 184,176 164,190 C145,203 125,208 104,207 C82,206 60,198 44,183 C26,166 16,144 15,119 C14,96 17,74 28,55 C40,34 62,21 84,15 C93,12 101,13 110,12 Z" />
+
+                        <!-- Inner Raised Wax Rim -->
+                        <circle cx="110" cy="110" r="76" fill="url(#waxGoldInner)" stroke="url(#sealRimHighlight)"
+                            stroke-width="3" />
+                        <circle cx="110" cy="110" r="70" fill="none" stroke="#7c5613" stroke-opacity="0.45"
+                            stroke-width="1" />
+
+                        <!-- Top-Left Date Bracket: 14 / 02 -->
+                        <path d="M56,82 L56,58 L80,58" fill="none" stroke="#6e4b0e" stroke-width="1.4"
+                            stroke-opacity="0.85" />
+                        <text x="61" y="71" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="600"
+                            fill="#6e4b0e" letter-spacing="1">14</text>
+                        <text x="61" y="83" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="600"
+                            fill="#6e4b0e" letter-spacing="1">02</text>
+
+                        <!-- Bottom-Right Year Bracket: 20 / 27 -->
+                        <path d="M140,148 L164,148 L164,124" fill="none" stroke="#6e4b0e" stroke-width="1.4"
+                            stroke-opacity="0.85" />
+                        <text x="145" y="132" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="600"
+                            fill="#6e4b0e" letter-spacing="1">20</text>
+                        <text x="145" y="144" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="600"
+                            fill="#6e4b0e" letter-spacing="1">27</text>
+
+                        <!-- Intertwined RP Monogram -->
+                        <text x="108" y="122" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="68"
+                            fill="#6e4b0e" opacity="0.9">RP</text>
+                        <text x="107" y="121" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="68"
+                            fill="#f9e69e" opacity="0.45">RP</text>
+
+                        <!-- Couple Names Along Bottom -->
+                        <text x="110" y="167" text-anchor="middle" font-family="Montserrat, sans-serif"
+                            font-size="10.5" font-weight="700" fill="#63420a" letter-spacing="2.2">RENE &amp; PAUL</text>
+                    </svg>
+                </div>
+            </div>
+
+            <button id="openInviteBtn" type="button" class="open-invite-btn">
+                Open Invitation
+            </button>
+            <p class="envelope-note">Tap the seal to reveal your invitation</p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. MAIN INVITATION EXPERIENCE
+         ========================================================= -->
+    <div id="inviteShell" class="invite-shell is-hidden">
+        <!-- Minimal Sticky Top Nav -->
+        <header class="top-nav">
+            <div class="nav-inner">
+                <a href="#top" class="nav-monogram">R &amp; P</a>
+                <nav class="nav-links" aria-label="Invitation sections">
+                    <a href="#details">Details</a>
+                    <a href="#schedule">Schedule</a>
+                    <a href="#attire">Attire</a>
+                    <a href="#rsvp" class="nav-rsvp">RSVP</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- HERO INVITATION CARD -->
+            <section class="hero-section">
+                <div class="wrap">
+                    <div class="botanical-card">
+                        <!-- Delicate Sage Botanical Corner Accents -->
+                        <svg class="leaf-corner leaf-top-left" viewBox="0 0 120 120" aria-hidden="true">
+                            <path d="M12,105 C20,65 45,35 95,18" fill="none" stroke="currentColor" stroke-width="1.3" />
+                            <path d="M34,68 C18,58 14,42 26,34 C38,42 42,56 34,68 Z" fill="currentColor" opacity="0.22" />
+                            <path d="M56,46 C42,30 44,16 58,14 C68,26 66,38 56,46 Z" fill="currentColor" opacity="0.22" />
+                            <path d="M46,74 C64,78 78,70 76,58 C64,56 52,64 46,74 Z" fill="currentColor" opacity="0.18" />
+                        </svg>
+                        <svg class="leaf-corner leaf-bottom-right" viewBox="0 0 120 120" aria-hidden="true">
+                            <path d="M12,105 C20,65 45,35 95,18" fill="none" stroke="currentColor" stroke-width="1.3" />
+                            <path d="M34,68 C18,58 14,42 26,34 C38,42 42,56 34,68 Z" fill="currentColor" opacity="0.22" />
+                            <path d="M56,46 C42,30 44,16 58,14 C68,26 66,38 56,46 Z" fill="currentColor" opacity="0.22" />
+                            <path d="M46,74 C64,78 78,70 76,58 C64,56 52,64 46,74 Z" fill="currentColor" opacity="0.18" />
+                        </svg>
+
+                        <p class="prelude-text">Together with their families</p>
+                        <p class="invite-subtitle">You are warmly invited to the wedding celebration of</p>
+
+                        <h1 class="couple-names">
+                            Rene <span class="amp">&amp;</span> Paul
+                        </h1>
+
+                        <div class="date-banner">
+                            <span>Sunday</span>
+                            <span class="dot">&bull;</span>
+                            <strong class="date-bold">14 February 2027</strong>
+                            <span class="dot">&bull;</span>
+                            <span>Trinidad</span>
+                        </div>
+
+                        <!-- Live Countdown -->
+                        <div id="countdownGrid" class="countdown-grid" aria-label="Countdown to wedding day">
+                            <div class="cd-box">
+                                <span id="cdDays" class="cd-num">--</span>
+                                <span class="cd-lbl">Days</span>
+                            </div>
+                            <div class="cd-box">
+                                <span id="cdHours" class="cd-num">--</span>
+                                <span class="cd-lbl">Hours</span>
+                            </div>
+                            <div class="cd-box">
+                                <span id="cdMins" class="cd-num">--</span>
+                                <span class="cd-lbl">Mins</span>
+                            </div>
+                            <div class="cd-box">
+                                <span id="cdSecs" class="cd-num">--</span>
+                                <span class="cd-lbl">Secs</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="#rsvp" class="btn-burgundy">Confirm Attendance (RSVP)</a>
+                            <a href="#details" class="btn-sage-outline">Event Details</a>
+                        </div>
+                    </div>
+
+                    <a href="#details" class="scroll-cue">
+                        <span>Scroll down for details</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- VENUE & DETAILS SECTION (SAGE GREEN BAND) -->
+            <section id="details" class="sage-band reveal">
+                <div class="wrap narrow">
+                    <div class="section-head">
+                        <p class="eyebrow-light">The Celebration</p>
+                        <h2 class="section-title-light">Ceremony &amp; Reception</h2>
+                    </div>
+
+                    <div class="details-card">
+                        <div class="detail-col">
+                            <span class="detail-label">Date</span>
+                            <h3>Sunday, 14 Feb 2027</h3>
+                            <p>Valentine&rsquo;s Day Celebration</p>
+                        </div>
+                        <div class="detail-divider"></div>
+                        <div class="detail-col">
+                            <span class="detail-label">Venue</span>
+                            <h3>Trinidad &amp; Tobago</h3>
+                            <p>Venue &amp; Google Maps / Waze pins will be added once confirmed.</p>
+                        </div>
+                        <div class="detail-actions">
+                            <button id="calendarBtn" type="button" class="btn-blush">+ Save Date to Calendar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ORDER OF THE DAY -->
+            <section id="schedule" class="cream-band reveal">
+                <div class="wrap narrow">
+                    <div class="section-head">
+                        <p class="eyebrow-burgundy">Sunday, 14 February 2027</p>
+                        <h2 class="section-title-dark">Order of the Day</h2>
+                        <p class="section-note">Sample timeline — customized to your exact schedule</p>
+                    </div>
+
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <span class="tl-time">2:30 PM</span>
+                            <div class="tl-body">
+                                <h3>Guest Arrival</h3>
+                                <p>Welcome refreshments &amp; seating</p>
+                            </div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-time">3:00 PM</span>
+                            <div class="tl-body">
+                                <h3>Ceremony</h3>
+                                <p>Exchange of vows &amp; rings</p>
+                            </div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-time">4:00 PM</span>
+                            <div class="tl-body">
+                                <h3>Cocktail Hour &amp; Portraits</h3>
+                                <p>Garden cocktails &amp; family photos</p>
+                            </div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-time">5:30 PM</span>
+                            <div class="tl-body">
+                                <h3>Dinner &amp; Reception</h3>
+                                <p>Grand entrance, toasts &amp; evening celebration</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ATTIRE & COLOUR PALETTE -->
+            <section id="attire" class="blush-band reveal">
+                <div class="wrap narrow">
+                    <div class="section-head">
+                        <p class="eyebrow-burgundy">Dress Code</p>
+                        <h2 class="section-title-dark">Formal Garden Elegance</h2>
+                        <p class="section-note">Inspired by our Sage, Blush, Burgundy &amp; Gold palette</p>
+                    </div>
+
+                    <div class="palette-swatches" aria-label="Wedding color palette: Sage, Blush, Burgundy, Wine, and Gold">
+                        <div class="swatch-item">
+                            <span class="swatch-circle swatch-sage"></span>
+                            <span>Sage Green</span>
+                        </div>
+                        <div class="swatch-item">
+                            <span class="swatch-circle swatch-blush"></span>
+                            <span>Soft Blush</span>
+                        </div>
+                        <div class="swatch-item">
+                            <span class="swatch-circle swatch-burgundy"></span>
+                            <span>Burgundy</span>
+                        </div>
+                        <div class="swatch-item">
+                            <span class="swatch-circle swatch-wine"></span>
+                            <span>Deep Wine</span>
+                        </div>
+                        <div class="swatch-item">
+                            <span class="swatch-circle swatch-gold"></span>
+                            <span>Champagne Gold</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHATSAPP RSVP SECTION -->
+            <section id="rsvp" class="burgundy-band reveal">
+                <div class="wrap narrow">
+                    <div class="section-head">
+                        <p class="eyebrow-gold">Kindly Reply</p>
+                        <h2 class="section-title-light">RSVP</h2>
+                        <p class="section-note-light">Guests can confirm attendance in one tap directly to WhatsApp.</p>
+                    </div>
+
+                    <form id="rsvpForm" class="rsvp-card">
+                        <div class="form-row">
+                            <label for="guestName">Full Name(s)</label>
+                            <input id="guestName" type="text" placeholder="e.g. Sarah &amp; Mark Ali" required>
+                        </div>
+
+                        <div class="form-two">
+                            <div class="form-row">
+                                <label for="attendance">Attending?</label>
+                                <select id="attendance">
+                                    <option value="Joyfully Accepts">Joyfully Accepts</option>
+                                    <option value="Regretfully Declines">Regretfully Declines</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="guestCount">Number of Guests</label>
+                                <select id="guestCount">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="guestNote">Well Wishes for Rene &amp; Paul</label>
+                            <textarea id="guestNote" rows="3" placeholder="Leave a note for the couple..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-gold full-btn">Send RSVP via WhatsApp</button>
+                        <p id="rsvpFeedback" class="rsvp-feedback" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="invite-footer">
+            <p class="footer-couple">Rene &amp; Paul &bull; 14.02.2027</p>
+            <p class="footer-credit">Mock Preview crafted by <a href="https://caribbeancodestudios.com/events"
+                    target="_blank" rel="noopener">CaribbeanCodeStudios</a></p>
+        </footer>
+    </div>
+
+    <script src="invite.js"></script>
+</body>
+
+</html>
