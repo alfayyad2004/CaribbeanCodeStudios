@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 envelopeDust.stop();
             }, 1200);
-        }, 1250);
+        }, 1550);
     }
 
     if (envelopeStage) {
