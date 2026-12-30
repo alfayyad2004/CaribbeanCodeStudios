@@ -1834,12 +1834,13 @@ body.envelope-locked {
 }
 
 .couple-title .name-script {
-    font-size: clamp(3.6rem, 12vw, 6rem);
+    font-size: clamp(3.4rem, 11.5vw, 5.8rem);
+    line-height: 1.25;
+    padding: 0.12em 0.18em 0.06em;
     background: linear-gradient(180deg, #84293D 0%, #561626 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    padding: 0 0.15em;
 }
 
 .date-strip .date-main {
