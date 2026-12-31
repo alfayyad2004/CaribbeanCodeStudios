@@ -1662,56 +1662,77 @@ body.envelope-locked {
     color: #4A2E35;
 }
 
-/* ---- Textured Olive/Sage Cotton Envelope (No Ribbon) ---- */
-.envelope-shell {
-    z-index: 3;
-    background:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
-        linear-gradient(155deg, #748058 0%, #5B6642 100%);
-    box-shadow:
-        0 28px 60px rgba(43, 23, 29, 0.34),
-        0 6px 18px rgba(43, 23, 29, 0.18),
-        inset 0 0 0 1px rgba(255, 252, 244, 0.28);
+/* ---- Real Olive-Sage Cotton Envelope (Closed -> Open Crossfade) ---- */
+.envelope-stage {
+    width: min(370px, 86vw);
+    height: min(253px, 58.8vw);
 }
 
-.envelope-liner {
-    background:
-        radial-gradient(circle at 20% 30%, rgba(110, 31, 49, 0.08) 0 2px, transparent 3px) 0 0 / 18px 18px,
-        linear-gradient(180deg, #F7E6EA 0%, #EFD3DA 100%);
+.envelope-shell {
+    z-index: 3;
+    background: transparent;
+    box-shadow: none;
+    transition: transform 0.8s var(--ease);
+}
+
+.env-img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    display: block;
+}
+
+.env-img-closed {
+    top: 0;
+    height: 100%;
+    object-fit: contain;
+    z-index: 4;
+    filter: drop-shadow(0 24px 44px rgba(43, 23, 29, 0.34));
+    transition: opacity 0.95s var(--ease) 0.28s, transform 0.95s var(--ease) 0.28s;
+}
+
+.env-img-open {
+    bottom: 0;
+    z-index: 1;
+    opacity: 0;
+    filter: drop-shadow(0 26px 48px rgba(43, 23, 29, 0.34));
+    transition: opacity 0.95s var(--ease) 0.28s;
 }
 
 .envelope-card {
     background: #FFFDF9;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition: transform 1.25s var(--ease) 0.82s, opacity 0.7s ease 0.75s;
 }
 
-.envelope-pocket {
-    background: #616C47;
+.env-card-logo {
+    width: 52px;
+    height: auto;
+    margin-bottom: 0.25rem;
+    opacity: 0.88;
 }
 
-.envelope-pocket::before {
-    background:
-        linear-gradient(to top right, #6E7A52 49.6%, transparent 50.2%) left bottom / 50.2% 100% no-repeat,
-        linear-gradient(to top left, #64704A 49.6%, transparent 50.2%) right bottom / 50.2% 100% no-repeat,
-        linear-gradient(to bottom right, #77835B 49.6%, transparent 50.2%) left top / 50.2% 100% no-repeat,
-        linear-gradient(to bottom left, #6B774F 49.6%, transparent 50.2%) right top / 50.2% 100% no-repeat;
+.envelope-stage.is-opening .env-img-closed {
+    opacity: 0;
+    transform: scale(1.015);
 }
 
-.envelope-pocket::after {
-    background:
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
-        linear-gradient(180deg, #818E64 0%, #647049 100%);
-    filter: drop-shadow(0 -3px 8px rgba(20, 24, 12, 0.28));
+.envelope-stage.is-opening .env-img-open {
+    opacity: 1;
 }
 
-.envelope-flap-shape {
-    background:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
-        linear-gradient(180deg, #8A966D 0%, #6C7851 100%);
+.envelope-stage.is-opening .envelope-card {
+    opacity: 1;
+    transform: translateY(-58%) scale(1);
 }
 
 /* ---- The Couple's Actual Gold Wax Seal ---- */
 .wax-seal {
-    top: 58%;
+    top: 63%;
     z-index: 8;
     width: clamp(92px, 24vw, 114px);
     height: clamp(92px, 24vw, 114px);
@@ -1719,7 +1740,8 @@ body.envelope-locked {
     border: none;
     border-radius: 0;
     box-shadow: none;
-    animation: sealGlow 3.2s ease-in-out infinite;
+    transition: transform 0.75s var(--ease), opacity 0.7s ease;
+    animation: sealGlow 3.6s ease-in-out infinite;
 }
 
 .wax-seal::before {
@@ -1764,30 +1786,30 @@ body.envelope-locked {
     text-underline-offset: 4px;
 }
 
-/* Smooth Seamless Envelope -> Main Invite Crossfade */
+/* Smooth Seamless Envelope -> Main Invite Crossfade (Slower & Fluid) */
 .envelope-overlay {
-    transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease), transform 0.9s var(--ease);
+    transition: opacity 1.2s var(--ease), visibility 1.2s var(--ease), transform 1.2s var(--ease);
 }
 
 .envelope-overlay.is-hidden {
-    transform: scale(1.025);
-}
-
-.envelope-stage.is-opening .envelope-flap {
-    transition: transform 0.72s var(--ease) 0.1s, z-index 0s linear 0.36s;
-}
-
-.envelope-stage.is-opening .envelope-card {
-    transition: transform 0.85s var(--ease) 0.24s, opacity 0.35s ease 0.2s;
+    transform: scale(1.02);
 }
 
 body.envelope-locked .page-shell {
     opacity: 0;
-    transform: translateY(10px) scale(0.99);
+    transform: translateY(14px) scale(0.99);
 }
 
 .page-shell {
-    transition: opacity 0.85s var(--ease) 0.15s, transform 0.85s var(--ease) 0.15s;
+    transition: opacity 1.15s var(--ease) 0.2s, transform 1.15s var(--ease) 0.2s;
+}
+
+.reveal {
+    transition: opacity 1.15s var(--ease), transform 1.15s var(--ease);
+}
+
+.tt-row {
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
 }
 
 .envelope-sound-note {
@@ -1869,12 +1891,11 @@ body.envelope-locked .page-shell {
         0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
-.card-seal {
+.card-logo {
     display: block;
-    width: clamp(78px, 15vw, 98px);
+    width: clamp(92px, 20vw, 128px);
     height: auto;
-    margin: -0.25rem auto 1rem;
-    filter: drop-shadow(0 8px 14px rgba(58, 14, 24, 0.28));
+    margin: -0.25rem auto 1.1rem;
 }
 
 .invite-prelude {
@@ -1923,14 +1944,14 @@ body.envelope-locked .page-shell {
 
 .hero-cannons.is-firing .hero-cannon-left {
     animation:
-        heroCannonRecoilLeft 1.2s var(--ease) forwards,
-        floralBreezeLeft 6s ease-in-out 1.3s infinite;
+        heroCannonRecoilLeft 1.65s var(--ease) forwards,
+        floralBreezeLeft 6.5s ease-in-out 1.7s infinite;
 }
 
 .hero-cannons.is-firing .hero-cannon-right {
     animation:
-        heroCannonRecoilRight 1.2s var(--ease) forwards,
-        floralBreezeRight 6s ease-in-out 1.3s infinite;
+        heroCannonRecoilRight 1.65s var(--ease) forwards,
+        floralBreezeRight 6.5s ease-in-out 1.7s infinite;
 }
 
 @keyframes heroCannonRecoilLeft {
@@ -2223,9 +2244,9 @@ body.envelope-locked .page-shell {
         line-height: 1.24;
     }
 
-    .card-seal {
-        width: 72px;
-        margin-bottom: 0.75rem;
+    .card-logo {
+        width: 86px;
+        margin-bottom: 0.85rem;
     }
 
     .date-strip {

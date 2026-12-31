@@ -402,13 +402,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 musicToggle.classList.add('is-visible');
             }
 
-            // Bloom the twin floral sprays & petal shower cleanly after the crossfade settles
-            setTimeout(triggerCannonBoom, 420);
+            // Bloom the twin floral sprays & petal shower cleanly after the slower crossfade settles
+            setTimeout(triggerCannonBoom, 550);
 
             setTimeout(() => {
                 envelopeDust.stop();
-            }, 1000);
-        }, 1050);
+            }, 1400);
+        }, 2250);
     }
 
     if (envelopeStage) {
