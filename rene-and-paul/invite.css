@@ -1962,7 +1962,15 @@ body.envelope-locked .page-shell {
 }
 
 .scroll-cue {
-    margin-top: 3.25rem;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    left: auto;
+    transform: none;
+    margin: 2.75rem auto 0;
+    text-align: center;
+    justify-content: center;
+    grid-column: 1 / -1;
 }
 
 /* ---- Sage Venue Band ---- */
