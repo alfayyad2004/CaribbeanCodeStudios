@@ -2268,6 +2268,10 @@ body.envelope-locked .page-shell {
         font-size: 0.72rem;
     }
 
+    .venue-links #addCalendarBtn {
+        grid-column: 1 / -1;
+    }
+
     .tt-row {
         grid-template-columns: 96px 1fr;
         gap: 0.75rem;
