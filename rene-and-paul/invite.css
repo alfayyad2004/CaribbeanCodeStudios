@@ -1762,6 +1762,12 @@ body.envelope-locked {
     text-underline-offset: 4px;
 }
 
+.envelope-sound-note {
+    color: #6B5358;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
 /* ---- Elevated Editorial Top Nav ---- */
 .site-nav {
     background: rgba(255, 253, 249, 0.94);

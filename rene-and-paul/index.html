@@ -50,8 +50,16 @@
             <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" fill="none"
                 stroke="currentColor" stroke-width="1.5" />
         </symbol>
+
+        <symbol id="icon-music" viewBox="0 0 24 24">
+            <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </symbol>
     </svg>
 
+    <audio id="weddingAudio" src="song.mp3" preload="auto" loop></audio>
     <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
@@ -98,8 +106,25 @@
             <button id="openInviteBtn" class="open-invitation-btn" type="button">
                 (Click To Open Your Invitation)
             </button>
+            <p class="envelope-sound-note">Plays &ldquo;First Time&rdquo; by TEEKS</p>
         </div>
     </div>
+
+    <!-- Floating Music Toggle -->
+    <button id="musicToggle" class="music-control" type="button" aria-label="Toggle wedding music">
+        <span class="music-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <use href="#icon-music"></use>
+            </svg>
+        </span>
+        <span class="music-meta">
+            <span class="music-track">First Time &middot; TEEKS</span>
+            <span id="musicState" class="music-state">Paused &middot; Tap to play</span>
+        </span>
+        <span class="sound-wave" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
 
     <!-- =====================================================================
          MAIN INVITATION SUITE
