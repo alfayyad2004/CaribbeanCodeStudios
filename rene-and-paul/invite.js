@@ -349,56 +349,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* -----------------------------------------------------------------
-       3. Virtual Envelope Opening Ceremony + Cannon BOOM Salute
+       3. Virtual Envelope Opening Ceremony & Floral Bloom
        ----------------------------------------------------------------- */
-    function playCannonBoomSound() {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            const ctx = new AudioCtx();
-            const now = ctx.currentTime;
-
-            // Gentle paper-unseal rustle
-            const bufLen = Math.floor(ctx.sampleRate * 0.22);
-            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-            const data = buf.getChannelData(0);
-            for (let i = 0; i < bufLen; i += 1) {
-                data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufLen) * Math.PI);
-            }
-            const noise = ctx.createBufferSource();
-            noise.buffer = buf;
-            const bp = ctx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.setValueAtTime(1100, now);
-            bp.Q.setValueAtTime(0.9, now);
-            const nGain = ctx.createGain();
-            nGain.gain.setValueAtTime(0.04, now);
-            nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-            noise.connect(bp);
-            bp.connect(nGain);
-            nGain.connect(ctx.destination);
-            noise.start(now);
-
-            // Subtle warm harp shimmer (C5, E5, G5) that blends into TEEKS
-            [523.25, 659.25, 783.99].forEach((freq, i) => {
-                const t = now + 0.08 + i * 0.12;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, t);
-                gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.exponentialRampToValueAtTime(0.045, t + 0.04);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(t);
-                osc.stop(t + 1.4);
-            });
-        } catch (e) {
-            // Ignore if blocked
-        }
-    }
-
     const heroCannons = document.getElementById('heroCannons');
     const heroCannonLeft = document.getElementById('heroCannonLeft');
     const heroCannonRight = document.getElementById('heroCannonRight');
@@ -415,7 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
             void inviteCardEl.offsetWidth;
             inviteCardEl.classList.add('is-booming');
         }
-        playCannonBoomSound();
         if (heroCannonLeft && heroCannonRight && typeof ambientDust.fireHeroCannons === 'function') {
             ambientDust.fireHeroCannons(
                 heroCannonLeft.getBoundingClientRect(),
