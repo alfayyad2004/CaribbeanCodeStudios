@@ -1704,7 +1704,6 @@ body.envelope-locked {
 .env-img-open-front {
     z-index: 3;
     filter: none;
-    clip-path: polygon(0 46.5%, 39% 64.2%, 61% 64.2%, 100% 46.5%, 100% 100%, 0 100%);
 }
 
 .envelope-header {
@@ -1742,7 +1741,7 @@ body.envelope-locked {
 
 .envelope-stage.is-opening .envelope-card {
     opacity: 1;
-    transform: translateY(-58%) scale(1);
+    transform: translateY(-80%) scale(1);
 }
 
 /* ---- The Couple's Actual Gold Wax Seal ---- */
