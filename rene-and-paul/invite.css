@@ -1717,6 +1717,13 @@ body.envelope-locked {
 
 .envelope-card {
     background: #FFFDF9;
+    left: 10%;
+    right: 10%;
+    bottom: 8%;
+    height: 82%;
+    padding: 0.75rem 0.85rem;
+    justify-content: flex-start;
+    padding-top: 1.05rem;
     z-index: 2;
     opacity: 0;
     transform: translateY(14px) scale(0.96);
@@ -1724,9 +1731,9 @@ body.envelope-locked {
 }
 
 .env-card-logo {
-    width: 52px;
+    width: 44px;
     height: auto;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
     opacity: 0.88;
 }
 
@@ -1741,7 +1748,7 @@ body.envelope-locked {
 
 .envelope-stage.is-opening .envelope-card {
     opacity: 1;
-    transform: translateY(-80%) scale(1);
+    transform: translateY(-48%) scale(1);
 }
 
 /* ---- The Couple's Actual Gold Wax Seal ---- */
