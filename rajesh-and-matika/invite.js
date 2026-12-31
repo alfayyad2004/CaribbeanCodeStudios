@@ -637,15 +637,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // Open WhatsApp immediately within user gesture so mobile browsers don't block it
             window.open(waUrl, '_blank', 'noopener');
 
-            // Background Netlify Forms backup submission
-            const encoded = new URLSearchParams();
-            data.forEach((val, key) => encoded.append(key, val.toString()));
-            fetch('/rajesh-and-matika/', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: encoded.toString()
-            }).catch(() => {});
-
             showConfirmation(guestName, attendance, sideLabel, waUrl);
         });
     }
