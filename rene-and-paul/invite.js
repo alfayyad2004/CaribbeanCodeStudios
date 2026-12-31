@@ -357,20 +357,42 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!AudioCtx) return;
             const ctx = new AudioCtx();
             const now = ctx.currentTime;
-            // Soft romantic bell chime (C6, E6, G6 arpeggio)
-            [1046.5, 1318.5, 1568].forEach((freq, i) => {
-                const t = now + i * 0.11;
+
+            // Gentle paper-unseal rustle
+            const bufLen = Math.floor(ctx.sampleRate * 0.22);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i += 1) {
+                data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufLen) * Math.PI);
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1100, now);
+            bp.Q.setValueAtTime(0.9, now);
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.04, now);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(now);
+
+            // Subtle warm harp shimmer (C5, E5, G5) that blends into TEEKS
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+                const t = now + 0.08 + i * 0.12;
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = 'sine';
+                osc.type = 'triangle';
                 osc.frequency.setValueAtTime(freq, t);
                 gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+                gain.gain.exponentialRampToValueAtTime(0.045, t + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(t);
-                osc.stop(t + 1.5);
+                osc.stop(t + 1.4);
             });
         } catch (e) {
             // Ignore if blocked
@@ -429,13 +451,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 musicToggle.classList.add('is-visible');
             }
 
-            // Fire the twin gold cannons on the main invitation card as it reveals!
-            setTimeout(triggerCannonBoom, 320);
+            // Bloom the twin floral sprays & petal shower cleanly after the crossfade settles
+            setTimeout(triggerCannonBoom, 420);
 
             setTimeout(() => {
                 envelopeDust.stop();
-            }, 1200);
-        }, 1550);
+            }, 1000);
+        }, 1050);
     }
 
     if (envelopeStage) {

@@ -1762,6 +1762,32 @@ body.envelope-locked {
     text-underline-offset: 4px;
 }
 
+/* Smooth Seamless Envelope -> Main Invite Crossfade */
+.envelope-overlay {
+    transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.envelope-overlay.is-hidden {
+    transform: scale(1.025);
+}
+
+.envelope-stage.is-opening .envelope-flap {
+    transition: transform 0.72s var(--ease) 0.1s, z-index 0s linear 0.36s;
+}
+
+.envelope-stage.is-opening .envelope-card {
+    transition: transform 0.85s var(--ease) 0.24s, opacity 0.35s ease 0.2s;
+}
+
+body.envelope-locked .page-shell {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+}
+
+.page-shell {
+    transition: opacity 0.85s var(--ease) 0.15s, transform 0.85s var(--ease) 0.15s;
+}
+
 .envelope-sound-note {
     color: #6B5358;
     font-size: 0.9rem;
