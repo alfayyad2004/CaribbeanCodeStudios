@@ -551,9 +551,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 'DTSTAMP:20261230T000000Z',
                 'DTSTART:20270214T183000Z',
                 'DTEND:20270215T030000Z',
-                'SUMMARY:Wedding of Rene & Paul',
-                'LOCATION:Trinidad & Tobago (venue to be announced)',
-                'DESCRIPTION:2:30 PM Guest Arrival | 3:00 PM Ceremony | 4:00 PM Photos & Cocktails | 5:30 PM Reception & Dinner | 7:00 PM - 12:00 AM Dancing. Dress Code: Formal Garden Elegance.',
+                'SUMMARY:Wedding of Paul & Chaloma',
+                'LOCATION:Bon Accord Seventh-day Adventist Church & Fountain Courts Apartments, Tobago',
+                'DESCRIPTION:2:30 PM Guest Arrival | 3:00 PM Ceremony (Bon Accord Seventh-day Adventist Church, Bon Accord, Tobago) | 4:00 PM Cocktail Hour followed by Reception (Fountain Courts Apartments, Crown Point, Tobago). Dress Code: Formal Garden Elegance.',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
@@ -562,7 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Rene-and-Paul-Wedding.ics';
+            a.download = 'Paul-and-Chaloma-Wedding.ics';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -587,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const wishes = (data.get('message') || '').toString().trim();
 
         const lines = [
-            '*Wedding RSVP: Rene & Paul (14 Feb 2027)*',
+            '*Wedding RSVP: Paul & Chaloma (14 Feb 2027)*',
             '',
             `*Guest:* ${guestName}`,
             `*Side:* ${side}`,

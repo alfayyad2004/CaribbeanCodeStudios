@@ -1947,7 +1947,59 @@ body.envelope-locked {
 .venue-feature .venue-media {
     border: 1px solid rgba(240, 214, 140, 0.55);
     padding: 8px;
-    background: rgba(255, 253, 249, 0.08);
+    background: rgba(255, 253, 249, 0.12);
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.venue-feature .venue-img {
+    height: auto;
+    width: 100%;
+    object-fit: contain;
+}
+
+.venue-split-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.venue-subcard {
+    background: rgba(255, 253, 249, 0.1);
+    border: 1px solid rgba(240, 214, 140, 0.4);
+    padding: 0.9rem 1rem;
+}
+
+.venue-subcard-kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #F7E9C4;
+    margin-bottom: 0.25rem;
+}
+
+.venue-subcard strong {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.venue-subcard span {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.82);
+    margin-top: 0.2rem;
+}
+
+@media (max-width: 640px) {
+    .venue-split-cards {
+        grid-template-columns: 1fr;
+    }
 }
 
 .venue-tag {
