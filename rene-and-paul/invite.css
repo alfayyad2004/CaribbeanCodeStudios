@@ -1690,7 +1690,7 @@ body.envelope-locked {
     object-fit: contain;
     z-index: 4;
     filter: drop-shadow(0 24px 44px rgba(43, 23, 29, 0.34));
-    transition: opacity 0.95s var(--ease) 0.28s, transform 0.95s var(--ease) 0.28s;
+    transition: opacity 1.4s var(--ease) 0.55s, transform 1.4s var(--ease) 0.55s;
 }
 
 .env-img-open {
@@ -1698,7 +1698,7 @@ body.envelope-locked {
     z-index: 1;
     opacity: 0;
     filter: drop-shadow(0 26px 48px rgba(43, 23, 29, 0.34));
-    transition: opacity 0.95s var(--ease) 0.28s;
+    transition: opacity 1.4s var(--ease) 0.55s;
 }
 
 .env-img-open-front {
@@ -1707,7 +1707,7 @@ body.envelope-locked {
 }
 
 .envelope-header {
-    transition: opacity 0.6s ease, transform 0.6s var(--ease);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease);
 }
 
 .envelope-overlay.is-opening-stage .envelope-header {
@@ -1720,7 +1720,7 @@ body.envelope-locked {
     z-index: 2;
     opacity: 0;
     transform: translateY(14px) scale(0.96);
-    transition: transform 1.25s var(--ease) 0.82s, opacity 0.7s ease 0.75s;
+    transition: transform 1.7s var(--ease) 1.45s, opacity 1.0s ease 1.35s;
 }
 
 .env-card-logo {
@@ -1754,7 +1754,7 @@ body.envelope-locked {
     border: none;
     border-radius: 0;
     box-shadow: none;
-    transition: transform 0.75s var(--ease), opacity 0.7s ease;
+    transition: transform 1.0s var(--ease), opacity 0.9s ease;
     animation: sealGlow 3.6s ease-in-out infinite;
 }
 
@@ -1802,7 +1802,7 @@ body.envelope-locked {
 
 /* Smooth Seamless Envelope -> Main Invite Crossfade (Slower & Fluid) */
 .envelope-overlay {
-    transition: opacity 1.2s var(--ease), visibility 1.2s var(--ease), transform 1.2s var(--ease);
+    transition: opacity 1.5s var(--ease), visibility 1.5s var(--ease), transform 1.5s var(--ease);
 }
 
 .envelope-overlay.is-hidden {
@@ -1815,7 +1815,7 @@ body.envelope-locked .page-shell {
 }
 
 .page-shell {
-    transition: opacity 1.15s var(--ease) 0.2s, transform 1.15s var(--ease) 0.2s;
+    transition: opacity 1.5s var(--ease) 0.25s, transform 1.5s var(--ease) 0.25s;
 }
 
 .reveal {
@@ -1958,14 +1958,14 @@ body.envelope-locked .page-shell {
 
 .hero-cannons.is-firing .hero-cannon-left {
     animation:
-        heroCannonRecoilLeft 1.65s var(--ease) forwards,
-        floralBreezeLeft 6.5s ease-in-out 1.7s infinite;
+        heroCannonRecoilLeft 2.1s var(--ease) forwards,
+        floralBreezeLeft 6.5s ease-in-out 2.2s infinite;
 }
 
 .hero-cannons.is-firing .hero-cannon-right {
     animation:
-        heroCannonRecoilRight 1.65s var(--ease) forwards,
-        floralBreezeRight 6.5s ease-in-out 1.7s infinite;
+        heroCannonRecoilRight 2.1s var(--ease) forwards,
+        floralBreezeRight 6.5s ease-in-out 2.2s infinite;
 }
 
 @keyframes heroCannonRecoilLeft {

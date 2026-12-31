@@ -406,12 +406,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Bloom the twin floral sprays & petal shower cleanly after the slower crossfade settles
-            setTimeout(triggerCannonBoom, 550);
+            setTimeout(triggerCannonBoom, 700);
 
             setTimeout(() => {
                 envelopeDust.stop();
-            }, 1400);
-        }, 2250);
+            }, 1600);
+        }, 3450);
     }
 
     if (envelopeStage) {
