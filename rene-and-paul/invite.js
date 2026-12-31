@@ -388,6 +388,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         startWeddingSong();
 
+        if (envelopeOverlay) {
+            envelopeOverlay.classList.add('is-opening-stage');
+        }
         if (envelopeStage) {
             envelopeStage.classList.add('is-opening');
         }

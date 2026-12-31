@@ -1701,6 +1701,21 @@ body.envelope-locked {
     transition: opacity 0.95s var(--ease) 0.28s;
 }
 
+.env-img-open-front {
+    z-index: 3;
+    filter: none;
+    clip-path: polygon(0 46.5%, 39% 64.2%, 61% 64.2%, 100% 46.5%, 100% 100%, 0 100%);
+}
+
+.envelope-header {
+    transition: opacity 0.6s ease, transform 0.6s var(--ease);
+}
+
+.envelope-overlay.is-opening-stage .envelope-header {
+    opacity: 0;
+    transform: translateY(-14px);
+}
+
 .envelope-card {
     background: #FFFDF9;
     z-index: 2;
