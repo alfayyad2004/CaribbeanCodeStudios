@@ -1516,6 +1516,12 @@ body.envelope-locked {
     }
 }
 
+@media (max-width: 768px) {
+    .envelope-overlay {
+        background-image: url('envelope-backdrop-mobile.jpg');
+    }
+}
+
 @media (max-width: 640px) {
     .wrap {
         padding: 0 1rem;
@@ -1736,10 +1742,6 @@ body.envelope-locked {
 .envelope-stage.is-opening .wax-seal {
     transform: translate(-50%, -50%) scale(1.25) rotate(-8deg);
     opacity: 0;
-}
-
-.envelope-kicker {
-    color: #EBC9D1;
 }
 
 .open-invitation-btn {
@@ -2022,6 +2024,12 @@ body.envelope-locked .page-shell {
     margin-top: 0.2rem;
 }
 
+@media (max-width: 768px) {
+    .envelope-overlay {
+        background-image: url('envelope-backdrop-mobile.jpg');
+    }
+}
+
 @media (max-width: 640px) {
     .venue-split-cards {
         grid-template-columns: 1fr;
@@ -2142,6 +2150,12 @@ body.envelope-locked .page-shell {
     display: block;
     margin: 0 auto 1rem;
     filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 768px) {
+    .envelope-overlay {
+        background-image: url('envelope-backdrop-mobile.jpg');
+    }
 }
 
 @media (max-width: 640px) {
