@@ -1627,167 +1627,45 @@ body.envelope-locked {
    RENE & PAUL THEME: SAGE, BLUSH, BURGUNDY & CHAMPAGNE GOLD
    ===================================================================== */
 
-/* ---- Envelope Overlay: Deep Wine Velvet + Conservatory Glow ---- */
+/* ---- Envelope Overlay: Cream Silk, Blush Wash & Corner Florals ---- */
 .envelope-overlay {
-    background:
-        radial-gradient(ellipse at 50% 24%, rgba(140, 151, 114, 0.28) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(229, 195, 204, 0.16) 0%, transparent 60%),
-        radial-gradient(circle at 50% 55%, #46121F 0%, #2A0A13 62%, #16040A 100%);
+    background: url('envelope-backdrop.jpg') center / cover no-repeat, #F7F1EA;
+    color: #2D181E;
+}
+
+.envelope-overlay::before {
+    border-color: rgba(194, 154, 67, 0.28);
 }
 
 .envelope-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url('conservatory-floral.jpg') center / cover no-repeat;
-    opacity: 0.16;
-    filter: blur(1.5px) saturate(0.95);
-    z-index: 0;
-    pointer-events: none;
+    display: none;
 }
 
-.env-floral {
-    position: absolute;
-    width: clamp(210px, 56vw, 275px);
-    height: auto;
-    z-index: 1;
-    pointer-events: none;
-    filter: drop-shadow(0 14px 26px rgba(10, 2, 5, 0.55));
-    transition: transform 0.7s var(--ease);
-    animation: floralSway 7s ease-in-out infinite;
+.envelope-kicker {
+    color: #6B5358;
 }
 
-.env-floral-tl {
-    top: -42px;
-    left: -74px;
-    transform: rotate(-28deg);
-    transform-origin: center;
+.envelope-couple {
+    color: #2B171D;
+    line-height: 1.24;
+    padding: 0.08em 0.14em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.env-floral-br {
-    bottom: -44px;
-    right: -74px;
-    transform: rotate(152deg);
-    animation-delay: -3.5s;
+.envelope-date-line {
+    color: #4A2E35;
 }
 
-.envelope-stage:hover .env-floral-tl {
-    transform: rotate(-25deg) scale(1.03);
-}
-
-.envelope-stage:hover .env-floral-br {
-    transform: rotate(155deg) scale(1.03);
-}
-
-/* ---- Outer Gold Corner Filigrees & Blush Silk Ribbon Sash ---- */
-.env-corner {
-    z-index: 2;
-    width: 34px;
-    height: 34px;
-    opacity: 0.65;
-}
-
-.env-corner.tl { top: 22px; left: 22px; }
-.env-corner.tr { top: 22px; right: 22px; }
-.env-corner.bl { bottom: 22px; left: 22px; }
-.env-corner.br { bottom: 22px; right: 22px; }
-
-.env-ribbon-half {
-    position: absolute;
-    top: 58%;
-    height: 26px;
-    width: calc(50% + 2px);
-    transform: translateY(-50%);
-    z-index: 6;
-    background:
-        linear-gradient(180deg, #F9E9ED 0%, #E7C4CE 48%, #CFA0AE 100%);
-    border-top: 1px solid rgba(255, 250, 245, 0.75);
-    border-bottom: 1px solid rgba(154, 108, 120, 0.55);
-    box-shadow: 0 4px 12px rgba(15, 4, 8, 0.28);
-    pointer-events: none;
-    transition: transform 0.75s var(--ease) 0.12s, opacity 0.55s ease 0.25s;
-}
-
-.env-ribbon-left {
-    left: -2px;
-    transform-origin: left center;
-    border-radius: 3px 0 0 3px;
-    box-shadow: inset 6px 0 8px -4px rgba(30, 8, 14, 0.45), 0 4px 12px rgba(15, 4, 8, 0.28);
-}
-
-.env-ribbon-right {
-    right: -2px;
-    transform-origin: right center;
-    border-radius: 0 3px 3px 0;
-    box-shadow: inset -6px 0 8px -4px rgba(30, 8, 14, 0.45), 0 4px 12px rgba(15, 4, 8, 0.28);
-}
-
-.env-ribbon-vert {
-    position: absolute;
-    left: 50%;
-    width: 26px;
-    transform: translateX(-50%);
-    z-index: 6;
-    background:
-        linear-gradient(90deg, #F9E9ED 0%, #E7C4CE 48%, #CFA0AE 100%);
-    border-left: 1px solid rgba(255, 250, 245, 0.75);
-    border-right: 1px solid rgba(154, 108, 120, 0.55);
-    pointer-events: none;
-    transition: transform 0.75s var(--ease) 0.16s, opacity 0.55s ease 0.28s;
-}
-
-.env-ribbon-top {
-    top: -2px;
-    height: calc(58% + 2px);
-    transform-origin: top center;
-    border-radius: 3px 3px 0 0;
-    box-shadow: inset 0 6px 8px -4px rgba(30, 8, 14, 0.45), 4px 0 12px rgba(15, 4, 8, 0.22);
-}
-
-.env-ribbon-bottom {
-    bottom: -2px;
-    height: calc(42% + 2px);
-    transform-origin: bottom center;
-    border-radius: 0 0 3px 3px;
-    box-shadow: inset 0 -6px 8px -4px rgba(30, 8, 14, 0.45), 4px 0 12px rgba(15, 4, 8, 0.22);
-}
-
-.envelope-stage.is-opening .env-ribbon-left {
-    transform: translateY(-50%) scaleX(0);
-    opacity: 0;
-}
-
-.envelope-stage.is-opening .env-ribbon-right {
-    transform: translateY(-50%) scaleX(0);
-    opacity: 0;
-}
-
-.envelope-stage.is-opening .env-ribbon-top {
-    transform: translateX(-50%) scaleY(0);
-    opacity: 0;
-}
-
-.envelope-stage.is-opening .env-ribbon-bottom {
-    transform: translateX(-50%) scaleY(0);
-    opacity: 0;
-}
-
-.envelope-stage.is-opening .envelope-flap {
-    transition: transform 0.85s var(--ease) 0.36s, z-index 0s linear 0.74s;
-}
-
-.envelope-stage.is-opening .envelope-card {
-    transition: transform 0.95s var(--ease) 0.58s, opacity 0.35s ease 0.52s;
-}
-
-/* ---- Sage Silk Envelope ---- */
+/* ---- Textured Olive/Sage Cotton Envelope (No Ribbon) ---- */
 .envelope-shell {
     z-index: 3;
-    background: linear-gradient(155deg, #8C9772 0%, #5F6A47 100%);
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
+        linear-gradient(155deg, #748058 0%, #5B6642 100%);
     box-shadow:
-        0 38px 85px rgba(0, 0, 0, 0.72),
-        0 0 60px rgba(230, 203, 129, 0.14),
-        inset 0 0 0 1px rgba(247, 233, 196, 0.55);
+        0 28px 60px rgba(43, 23, 29, 0.34),
+        0 6px 18px rgba(43, 23, 29, 0.18),
+        inset 0 0 0 1px rgba(255, 252, 244, 0.28);
 }
 
 .envelope-liner {
@@ -1801,32 +1679,36 @@ body.envelope-locked {
 }
 
 .envelope-pocket {
-    background: #6B7651;
+    background: #616C47;
 }
 
 .envelope-pocket::before {
     background:
-        linear-gradient(to top right, #7A865E 49.6%, transparent 50.2%) left bottom / 50.2% 100% no-repeat,
-        linear-gradient(to top left, #6E7953 49.6%, transparent 50.2%) right bottom / 50.2% 100% no-repeat,
-        linear-gradient(to bottom right, #84906A 49.6%, transparent 50.2%) left top / 50.2% 100% no-repeat,
-        linear-gradient(to bottom left, #77835B 49.6%, transparent 50.2%) right top / 50.2% 100% no-repeat;
+        linear-gradient(to top right, #6E7A52 49.6%, transparent 50.2%) left bottom / 50.2% 100% no-repeat,
+        linear-gradient(to top left, #64704A 49.6%, transparent 50.2%) right bottom / 50.2% 100% no-repeat,
+        linear-gradient(to bottom right, #77835B 49.6%, transparent 50.2%) left top / 50.2% 100% no-repeat,
+        linear-gradient(to bottom left, #6B774F 49.6%, transparent 50.2%) right top / 50.2% 100% no-repeat;
 }
 
 .envelope-pocket::after {
-    background: linear-gradient(180deg, #96A27C 0%, #6F7A54 100%);
-    filter: drop-shadow(0 -3px 8px rgba(20, 24, 12, 0.3));
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
+        linear-gradient(180deg, #818E64 0%, #647049 100%);
+    filter: drop-shadow(0 -3px 8px rgba(20, 24, 12, 0.28));
 }
 
 .envelope-flap-shape {
-    background: linear-gradient(180deg, #A0AC86 0%, #7C8862 100%);
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0.02) 2px 4px),
+        linear-gradient(180deg, #8A966D 0%, #6C7851 100%);
 }
 
 /* ---- The Couple's Actual Gold Wax Seal ---- */
 .wax-seal {
     top: 58%;
     z-index: 8;
-    width: clamp(96px, 25vw, 118px);
-    height: clamp(96px, 25vw, 118px);
+    width: clamp(92px, 24vw, 114px);
+    height: clamp(92px, 24vw, 114px);
     background: none;
     border: none;
     border-radius: 0;
@@ -1861,11 +1743,23 @@ body.envelope-locked {
 }
 
 .open-invitation-btn {
-    background: linear-gradient(135deg, rgba(223, 190, 111, 0.16) 0%, rgba(140, 151, 114, 0.32) 100%);
+    background: transparent;
+    color: #4A2E35;
+    border: none;
+    padding: 0.55rem 1.25rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    min-height: 44px;
 }
 
 .open-invitation-btn:hover {
-    color: #3A0E18;
+    background: transparent;
+    color: #6E1F31;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* ---- Elevated Editorial Top Nav ---- */
